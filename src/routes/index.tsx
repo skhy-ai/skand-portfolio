@@ -27,27 +27,27 @@ export const Route = createFileRoute("/")({
     meta: [
       {
         title:
-          "SKAND Technologies — Sovereign Defense Intelligence, AI Middleware & Institutional Platforms",
+          "SKAND Technologies — Custom Web Development, AI Middleware & Digital Platforms",
       },
       {
         name: "description",
         content:
-          "Official corporate portfolio of SKAND Technologies. High-assurance engineering for Skhy AI, Swarn Capital, GeoHy, and SecureShieldPQ. Based in Kuala Lumpur, Malaysia & Pune, India.",
+          "Official corporate portfolio of SKAND Technologies. Full-stack web development for aimiddleware.io, wevid.live, Skhy AI, Swarn Capital, GeoHy, and SecureShieldPQ. Based in Kuala Lumpur, Malaysia & Pune, India.",
       },
-      { property: "og:title", content: "SKAND Technologies — Corporate Portfolio" },
+      { property: "og:title", content: "SKAND Technologies — Web Development & Digital Platforms" },
       {
         property: "og:description",
         content:
-          "Engineering mission-critical defense intelligence, autonomous AI execution middleware (Vidur), lithospheric reactor modeling, and institutional capital platforms.",
+          "Engineering custom web applications, AI middleware (aimiddleware.io), live video platforms (wevid.live), and high-assurance institutional web systems.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://skand.systems" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "SKAND Technologies — Corporate Portfolio" },
+      { name: "twitter:title", content: "SKAND Technologies — Web Development & Digital Platforms" },
       {
         name: "twitter:description",
         content:
-          "Sovereign defense intelligence, autonomous AI middleware, and institutional financial infrastructure.",
+          "Full-stack web development, AI middleware, live streaming platforms, and custom web engineering.",
       },
     ],
     links: [{ rel: "canonical", href: "https://skand.systems" }],
@@ -68,19 +68,19 @@ function IndexPage() {
           {/* Top Pill */}
           <div className="inline-flex items-center gap-2 rounded-full border border-border/80 bg-secondary/70 px-3.5 py-1 text-xs font-mono text-muted-foreground backdrop-blur-xs">
             <span className="flex h-1.5 w-1.5 rounded-full bg-foreground animate-pulse" />
-            <span>Sovereign Defense Intelligence &amp; Institutional Engineering</span>
+            <span>Full-Stack Web Development &amp; Custom Digital Platforms</span>
           </div>
 
           {/* Main Title */}
           <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl leading-[1.1]">
-            Engineering Mission-Critical Software &amp; Sovereign Systems
+            Engineering High-Performance Web Applications &amp; Digital Platforms
           </h1>
 
           {/* Subtitle */}
           <p className="text-base sm:text-lg leading-relaxed text-muted-foreground font-normal max-w-2xl mx-auto">
-            SKAND Technologies develops high-assurance engineering systems spanning autonomous
-            defense AI, multi-agent execution planes, deep-earth geochemical reactors, and
-            post-quantum cryptosystems.
+            SKAND Technologies is a specialized web development studio building custom React &amp;
+            TypeScript web platforms, AI middleware (aimiddleware.io), interactive live video
+            platforms (wevid.live), and institutional web systems.
           </p>
 
           {/* CTA Buttons */}
@@ -134,16 +134,16 @@ function IndexPage() {
         </div>
       </section>
 
-      {/* ── 2. The 4 Featured Client Platforms Banner ── */}
-      <section className="relative border-y border-border/80 bg-card/30 py-16 backdrop-blur-xs">
+      {/* ── 2. The Featured Client Platforms Banner ── */}
+      <section className="relative border-y border-border/80 bg-white/60 py-16 backdrop-blur-xs">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
               <span className="font-mono text-xs uppercase tracking-[0.25em] text-muted-foreground block mb-1">
-                Authoritative Deployments
+                Web Development &amp; Production Deployments
               </span>
               <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-                Featured Client Platforms
+                Featured Web Platforms &amp; Client Work
               </h2>
             </div>
             <Link
@@ -163,22 +163,22 @@ function IndexPage() {
               >
                 <div>
                   {/* Browser Chrome Header */}
-                  <div className="flex items-center justify-between border-b border-border/80 bg-background/90 px-4 py-3 text-xs font-mono text-muted-foreground">
+                  <div className="flex items-center justify-between border-b border-border/80 bg-orange-50/90 px-4 py-3 text-xs font-mono text-muted-foreground">
                     <div className="flex items-center gap-2">
-                      <span className="h-2.5 w-2.5 rounded-full bg-red-500/80 inline-block" />
-                      <span className="h-2.5 w-2.5 rounded-full bg-amber-500/80 inline-block" />
-                      <span className="h-2.5 w-2.5 rounded-full bg-emerald-500/80 inline-block" />
+                      <span className="h-2.5 w-2.5 rounded-full bg-orange-400 inline-block" />
+                      <span className="h-2.5 w-2.5 rounded-full bg-amber-400 inline-block" />
+                      <span className="h-2.5 w-2.5 rounded-full bg-orange-600 inline-block" />
                     </div>
 
                     {/* URL Bar Pill */}
-                    <div className="flex items-center gap-1.5 rounded-md border border-border/60 bg-secondary/50 px-3 py-1 text-[11px] text-muted-foreground/90 max-w-[260px] truncate">
-                      <Lock className="h-3 w-3 text-emerald-400 shrink-0" />
+                    <div className="flex items-center gap-1.5 rounded-md border border-border/80 bg-white/90 px-3 py-1 text-[11px] text-foreground max-w-[260px] truncate">
+                      <Lock className="h-3 w-3 text-orange-500 shrink-0" />
                       <span className="truncate">{client.domain}</span>
                     </div>
 
                     <div className="flex items-center gap-2">
-                      <span className="hidden sm:inline-flex items-center gap-1.5 text-[10px] font-mono text-emerald-400 font-medium">
-                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                      <span className="hidden sm:inline-flex items-center gap-1.5 text-[10px] font-mono text-orange-600 font-medium">
+                        <span className="h-1.5 w-1.5 rounded-full bg-orange-500 animate-pulse" />
                         Live Platform
                       </span>
                       <a
@@ -194,7 +194,7 @@ function IndexPage() {
                   </div>
 
                   {/* Real Website Screenshot - Large & Immersive */}
-                  <div className="relative aspect-[16/10] bg-black/90 overflow-hidden border-b border-border/70 group/img">
+                  <div className="relative aspect-[16/10] bg-orange-50/60 overflow-hidden border-b border-border/70 group/img">
                     {client.previewImage ? (
                       <img
                         src={client.previewImage}
@@ -208,7 +208,7 @@ function IndexPage() {
                       </div>
                     )}
                     {/* Category Overlay Tag */}
-                    <div className="absolute top-3 left-3 rounded-md bg-black/85 backdrop-blur-md px-3 py-1 text-[11px] font-mono uppercase text-foreground border border-border/80 shadow-md">
+                    <div className="absolute top-3 left-3 rounded-md bg-white/95 backdrop-blur-md px-3 py-1 text-[11px] font-mono uppercase text-foreground border border-border shadow-md">
                       {client.category}
                     </div>
                   </div>
@@ -547,30 +547,52 @@ function IndexPage() {
           {COMPANY_INFO.pricing.core.slice(0, 3).map((item) => (
             <div
               key={item.id}
-              className="rounded-lg border border-border bg-card p-6 flex flex-col justify-between card-hover"
+              className="rounded-xl border border-border bg-card overflow-hidden flex flex-col justify-between card-hover"
             >
-              <div className="space-y-3">
-                <span className="text-[11px] font-mono text-muted-foreground uppercase tracking-wider block">
-                  Core Engineering
-                </span>
-                <h3 className="text-base font-bold text-foreground">{item.title}</h3>
-                <div className="flex items-baseline gap-1 pt-1">
-                  <span className="text-xs text-muted-foreground">from</span>
-                  <span className="text-2xl font-bold font-mono text-foreground">
-                    RM {item.startingPriceMYR}
+              <div>
+                {item.flyerImage && (
+                  <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-border/70 bg-orange-50">
+                    <img
+                      src={item.flyerImage}
+                      alt={`${item.title} — ${item.flyerLead || "SKAND Technologies"}`}
+                      className="h-full w-full object-cover object-center"
+                      loading="lazy"
+                    />
+                    <div className="absolute bottom-2 left-2 rounded-md bg-white/95 px-2.5 py-1 text-[10px] font-mono font-semibold text-foreground border border-border shadow-xs">
+                      {item.flyerLead}
+                    </div>
+                  </div>
+                )}
+                <div className="p-6 space-y-3">
+                  <span className="text-[11px] font-mono text-muted-foreground uppercase tracking-wider block">
+                    Core Web Engineering
                   </span>
+                  <h3 className="text-base font-bold text-foreground">{item.title}</h3>
+                  <div className="flex items-baseline gap-1 pt-1">
+                    <span className="text-xs text-muted-foreground">from</span>
+                    <span className="text-2xl font-bold font-mono text-foreground">
+                      RM {item.startingPriceMYR}
+                    </span>
+                  </div>
+                  <p className="text-xs text-muted-foreground leading-relaxed">{item.description}</p>
                 </div>
-                <p className="text-xs text-muted-foreground leading-relaxed">{item.description}</p>
               </div>
 
-              <ul className="mt-5 space-y-1.5 border-t border-border/60 pt-4 text-xs text-muted-foreground">
-                {item.deliverables.slice(0, 3).map((d, i) => (
-                  <li key={i} className="flex items-center gap-2">
-                    <CheckCircle2 className="h-3.5 w-3.5 text-foreground shrink-0" />
-                    <span className="line-clamp-1">{d}</span>
-                  </li>
-                ))}
-              </ul>
+              <div className="px-6 pb-6 space-y-4">
+                <ul className="space-y-1.5 border-t border-border/60 pt-4 text-xs text-muted-foreground">
+                  {item.deliverables.slice(0, 3).map((d, i) => (
+                    <li key={i} className="flex items-center gap-2">
+                      <CheckCircle2 className="h-3.5 w-3.5 text-foreground shrink-0" />
+                      <span className="line-clamp-1">{d}</span>
+                    </li>
+                  ))}
+                </ul>
+                <Link to="/services" hash="marketing-flyers" className="block">
+                  <Button variant="outline" size="sm" className="w-full text-xs">
+                    View Marketing Flyer <ArrowRight className="ml-1.5 h-3.5 w-3.5" />
+                  </Button>
+                </Link>
+              </div>
             </div>
           ))}
         </div>

@@ -10,6 +10,7 @@ import {
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
+import { CloudBackdrop } from "@/components/CloudBackdrop";
 import { Button } from "@/components/ui/button";
 import { COMPANY_INFO } from "@/lib/company-info";
 import {
@@ -98,36 +99,36 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "SKAND Technologies — Sovereign Defense Intelligence & Institutional Platforms" },
+      { title: "SKAND Technologies — Web Development, AI Middleware & Digital Platforms" },
       {
         name: "description",
         content:
-          "Corporate portfolio of SKAND Technologies (SKAND TECHNOLOGIES SDN BHD, Kuala Lumpur & SKAND DEV TECHNOLOGIES OPC PVT LTD). Engineering sovereign defense intelligence, autonomous AI execution, and institutional financial systems.",
+          "Corporate portfolio of SKAND Technologies (SKAND TECHNOLOGIES SDN BHD, Kuala Lumpur & SKAND DEV TECHNOLOGIES OPC PVT LTD). Full-stack web development, AI middleware (aimiddleware.io), live streaming platforms (wevid.live), and custom digital engineering.",
       },
       {
         name: "keywords",
         content:
-          "SKAND Technologies, SKAND.SYSTEMS, Skhy AI, Swarn Capital, GeoHy, SecureShieldPQ, Vidur execution plane, sovereign AI, defense tech, post-quantum cryptography, Kuala Lumpur, deep tech portfolio",
+          "SKAND Technologies, Web Development, aimiddleware.io, wevid.live, SKAND.SYSTEMS, Skhy AI, Swarn Capital, GeoHy, SecureShieldPQ, React, TypeScript, Kuala Lumpur",
       },
       { name: "author", content: "SKAND Technologies" },
       {
         name: "robots",
         content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
       },
-      { property: "og:title", content: "SKAND Technologies — Corporate Portfolio" },
+      { property: "og:title", content: "SKAND Technologies — Web Development & Digital Platforms" },
       {
         property: "og:description",
         content:
-          "Sovereign defense intelligence, autonomous AI middleware (Vidur), institutional financial platforms, and post-quantum cybersecurity.",
+          "Full-stack web development, AI middleware (aimiddleware.io), interactive live video platforms (wevid.live), and institutional web engineering.",
       },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "SKAND Technologies" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "SKAND Technologies — Corporate Portfolio" },
+      { name: "twitter:title", content: "SKAND Technologies — Web Development & Digital Platforms" },
       {
         name: "twitter:description",
         content:
-          "Explore SKAND Technologies client engineering: Skhy AI, Swarn Capital, GeoHy, and SecureShieldPQ.",
+          "Explore SKAND Technologies web development & client platforms: aimiddleware.io, wevid.live, Skhy AI, Swarn Capital, GeoHy, and SecureShieldPQ.",
       },
     ],
     links: [
@@ -151,7 +152,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en">
       <head>
         <HeadContent />
       </head>
@@ -178,8 +179,10 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
+      <CloudBackdrop />
+      <div className="relative z-10 flex min-h-screen flex-col">
       {/* Sticky Executive Navigation Bar */}
-      <header className="sticky top-0 z-50 w-full border-b border-border/80 bg-background/85 backdrop-blur-md transition-all">
+      <header className="no-print sticky top-0 z-50 w-full border-b border-border/80 bg-white/80 backdrop-blur-md transition-all">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           {/* Brand Logo */}
           <Link to="/" className="group flex items-center gap-3">
@@ -280,7 +283,7 @@ function RootComponent() {
       </main>
 
       {/* Global Minimalist Corporate Footer */}
-      <footer className="border-t border-border bg-card/40 text-foreground transition-colors">
+      <footer className="no-print border-t border-border bg-white/75 backdrop-blur-sm text-foreground transition-colors">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
             {/* Brand Column */}
@@ -294,8 +297,9 @@ function RootComponent() {
                 </span>
               </div>
               <p className="text-xs leading-relaxed text-muted-foreground max-w-sm">
-                Engineering sovereign defense intelligence, autonomous AI execution middleware,
-                institutional financial infrastructure, and post-quantum cryptosystems.
+                Full-stack web development studio engineering high-performance web applications, AI
+                middleware platforms (aimiddleware.io), live streaming systems (wevid.live), and
+                institutional digital portals.
               </p>
               <div className="pt-2 text-[11px] font-mono text-muted-foreground flex flex-col gap-1">
                 <span>
@@ -399,6 +403,7 @@ function RootComponent() {
           </div>
         </div>
       </footer>
+      </div>
     </QueryClientProvider>
   );
 }

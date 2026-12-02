@@ -11,9 +11,9 @@ export interface LegalEntity {
 export const COMPANY_INFO = {
   name: "SKAND Technologies",
   brand: "SKAND.SYSTEMS",
-  tagline: "Mission-Critical Software, Sovereign Defense Intelligence & Institutional Platforms",
+  tagline: "Full-Stack Web Development, AI Middleware & High-Performance Digital Platforms",
   description:
-    "Specialized engineering practice delivering sovereign defense intelligence, autonomous AI execution middleware, institutional financial platforms, and post-quantum cybersecurity.",
+    "Specialized web development studio engineering custom React & TypeScript web applications, AI execution middleware (aimiddleware.io), interactive live video platforms (wevid.live), and institutional portals.",
 
   // Malaysia International Sales Office & Entity
   malaysiaEntity: {
@@ -61,6 +61,40 @@ export const COMPANY_INFO = {
 
   // Featured Client Platforms
   clients: [
+    {
+      id: "aimiddleware",
+      name: "AI Middleware",
+      url: "https://aimiddleware.io",
+      domain: "aimiddleware.io",
+      tagline: "Web Development & Autonomous Multi-Agent AI Orchestration",
+      category: "Web Development & AI Platform",
+      summary:
+        "Full-stack web application and developer control plane for routing multi-model AI pipelines, Model Context Protocol (MCP) tools, and real-time inference workflows.",
+      highlights: [
+        "Custom React & TypeScript web dashboard with live execution telemetry",
+        "Unified API gateway & multi-provider LLM routing architecture",
+        "Developer-first SDK, webhook orchestration & role-based access control",
+      ],
+      image: null,
+      previewImage: "/images/websites/aimiddleware-preview.png",
+    },
+    {
+      id: "wevid",
+      name: "WeVid Live",
+      url: "https://wevid.live",
+      domain: "wevid.live",
+      tagline: "Web Development & Real-Time Interactive Video Streaming",
+      category: "Web Development & Live Video",
+      summary:
+        "High-concurrency live video web platform engineered for interactive broadcasts, low-latency creator streams, and real-time audience engagement.",
+      highlights: [
+        "Low-latency web video player with adaptive bitrate delivery",
+        "Real-time WebSocket chat, live reactions & creator studio dashboard",
+        "Scalable cloud media pipeline with Stripe creator monetization",
+      ],
+      image: null,
+      previewImage: "/images/websites/wevid-preview.jpg",
+    },
     {
       id: "skhy",
       name: "Skhy AI",
@@ -239,6 +273,8 @@ export const COMPANY_INFO = {
         id: "web-dev",
         title: "Website & Web Application Development",
         startingPriceMYR: "3,000",
+        flyerImage: "/images/flyers/web-dev-person.jpg",
+        flyerLead: "Full-Stack Web Engineering Team • Kuala Lumpur",
         description:
           "Modern, responsive, high-speed corporate landing page or multi-page portal built with modern React / TanStack frameworks, SEO metadata, and semantic styling.",
         deliverables: [
@@ -252,6 +288,8 @@ export const COMPANY_INFO = {
         id: "stripe",
         title: "Stripe & Payment Gateway Integration",
         startingPriceMYR: "1,200",
+        flyerImage: "/images/flyers/stripe-person.jpg",
+        flyerLead: "Fintech & Checkout Integration Specialist",
         description:
           "Seamless checkout, customer portal, webhooks, and subscription lifecycle integration with Stripe.",
         deliverables: [
@@ -265,6 +303,8 @@ export const COMPANY_INFO = {
         id: "database",
         title: "Database Architecture & Integration",
         startingPriceMYR: "1,800",
+        flyerImage: "/images/flyers/database-person.jpg",
+        flyerLead: "Principal PostgreSQL & Data Architect",
         description:
           "Robust relational database design and connection using PostgreSQL, Supabase, or Drizzle ORM with strict type safety.",
         deliverables: [
@@ -278,6 +318,8 @@ export const COMPANY_INFO = {
         id: "auth",
         title: "Authentication & Access Control",
         startingPriceMYR: "1,200",
+        flyerImage: "/images/flyers/auth-person.jpg",
+        flyerLead: "Identity & Web Security Engineer",
         description:
           "Secure user registration, passwordless magic links, OAuth providers (Google, GitHub), and session token management.",
         deliverables: [
@@ -293,6 +335,8 @@ export const COMPANY_INFO = {
         id: "ent-platform",
         title: "Mission-Grade Web & Desktop Platforms",
         startingPriceMYR: "8,500+",
+        flyerImage: "/images/flyers/ent-platform-person.jpg",
+        flyerLead: "Principal Systems & Web Architect",
         description:
           "End-to-end full-stack architectures, high-concurrency portals, or cross-platform desktop applications (Electron/Tauri) with zero-cloud-egress guarantees.",
         deliverables: [
@@ -306,6 +350,8 @@ export const COMPANY_INFO = {
         id: "ent-payments",
         title: "Global Multi-Currency & Bilateral Financing Rails",
         startingPriceMYR: "3,500+",
+        flyerImage: "/images/flyers/ent-payments-person.jpg",
+        flyerLead: "Institutional Fintech Lead • Menara Bangkok Bank, KL",
         description:
           "Complex payment routing, multi-currency settlement, automated escrow workflows, and compliance reporting.",
         deliverables: [
@@ -319,6 +365,8 @@ export const COMPANY_INFO = {
         id: "ent-data",
         title: "High-Scale Database Clustering & Vector Stores",
         startingPriceMYR: "4,500+",
+        flyerImage: "/images/flyers/ent-data-person.jpg",
+        flyerLead: "Distributed Database & Vector Engineering Lead",
         description:
           "Distributed database architecture, read-replicas, pgvector semantic search embeddings, and high-throughput cache layers.",
         deliverables: [
@@ -332,6 +380,8 @@ export const COMPANY_INFO = {
         id: "ent-security",
         title: "Enterprise SSO & Post-Quantum Security Hardening",
         startingPriceMYR: "3,000+",
+        flyerImage: "/images/flyers/ent-security-person.jpg",
+        flyerLead: "Enterprise Security & Post-Quantum Director",
         description:
           "SAML 2.0 / OIDC enterprise Single Sign-On, Multi-Factor Authentication (TOTP/WebAuthn), and quantum-ready TLS configurations.",
         deliverables: [
@@ -345,6 +395,8 @@ export const COMPANY_INFO = {
         id: "ent-lms",
         title: "Full-Scale Interactive Simulation LMS",
         startingPriceMYR: "5,000+",
+        flyerImage: "/images/flyers/ent-lms-person.jpg",
+        flyerLead: "Interactive Simulation & Training Lead",
         description:
           "Comprehensive corporate training portals featuring real-time simulators, certification exams, and SCORM/xAPI compliant analytics.",
         deliverables: [

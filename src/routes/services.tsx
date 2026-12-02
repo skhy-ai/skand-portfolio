@@ -1,24 +1,18 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { COMPANY_INFO } from "@/lib/company-info";
+import { MarketingFlyerCard, type FlyerOffering } from "@/components/MarketingFlyerCard";
 import {
   CheckCircle2,
   ArrowRight,
-  Shield,
-  Cpu,
-  Layers,
   Sparkles,
-  Lock,
-  Server,
   Zap,
-  Globe,
-  Bot,
-  Terminal,
-  Activity,
-  FileCode,
   Gift,
-  Tag,
   Percent,
+  Printer,
+  X,
+  Users,
 } from "lucide-react";
 
 export const Route = createFileRoute("/services")({
@@ -60,6 +54,19 @@ export const Route = createFileRoute("/services")({
 });
 
 function ServicesPage() {
+  const [selectedFlyer, setSelectedFlyer] = useState<FlyerOffering | null>(null);
+
+  const allOfferings: FlyerOffering[] = [
+    ...COMPANY_INFO.pricing.core.map((item) => ({
+      ...item,
+      tierLabel: "Tier 1 • Core Web",
+    })),
+    ...COMPANY_INFO.pricing.enterprise.map((item) => ({
+      ...item,
+      tierLabel: "Tier 2 • Enterprise",
+    })),
+  ];
+
   return (
     <div className="relative min-h-screen py-16 sm:py-24 overflow-hidden">
       {/* Background Grids */}
@@ -112,7 +119,7 @@ function ServicesPage() {
                 Special Incentive
               </div>
               <div className="text-xl font-bold font-mono text-foreground flex items-center justify-end gap-1">
-                <Percent className="h-4 w-4 text-emerald-400" />
+                <Percent className="h-4 w-4 text-orange-500" />
                 <span>25% Instant Reduction</span>
               </div>
             </div>
@@ -125,9 +132,9 @@ function ServicesPage() {
                 key={bundle.id}
                 className={`rounded-xl border p-6 flex flex-col justify-between card-hover relative bg-card ${
                   bundle.id === "tier-3-bundle"
-                    ? "border-emerald-500/40 shadow-xl ring-1 ring-emerald-500/30"
+                    ? "border-orange-500/60 shadow-xl ring-1 ring-orange-500/30"
                     : bundle.id === "tier-2-bundle"
-                      ? "border-cyan-500/40 shadow-lg ring-1 ring-cyan-500/20"
+                      ? "border-orange-400/50 shadow-lg ring-1 ring-orange-400/20"
                       : "border-border/80"
                 }`}
               >
@@ -136,7 +143,7 @@ function ServicesPage() {
                     <span className="rounded-sm bg-secondary px-2.5 py-0.5 text-[10px] font-mono uppercase tracking-wider text-muted-foreground font-semibold">
                       {bundle.tierBadge}
                     </span>
-                    <span className="rounded-full bg-emerald-500/10 border border-emerald-500/30 px-2 py-0.5 text-[10px] font-mono text-emerald-400 font-semibold">
+                    <span className="rounded-full bg-orange-50 border border-orange-300 px-2 py-0.5 text-[10px] font-mono text-orange-700 font-semibold">
                       Save RM {bundle.savingsMYR}
                     </span>
                   </div>
@@ -150,8 +157,8 @@ function ServicesPage() {
 
                   {/* Predecessor Tier Badge (Tier 2 = Tier 1 + extra; Tier 3 = Tier 2 + add-ons) */}
                   {bundle.includesPredecessor && (
-                    <div className="rounded-md border border-cyan-500/30 bg-cyan-950/20 px-3 py-2 text-xs font-mono text-cyan-300 flex items-start gap-2">
-                      <CheckCircle2 className="h-4 w-4 shrink-0 text-cyan-400 mt-0.5" />
+                    <div className="rounded-md border border-orange-200 bg-orange-50/90 px-3 py-2 text-xs font-mono text-orange-700 flex items-start gap-2">
+                      <CheckCircle2 className="h-4 w-4 shrink-0 text-orange-500 mt-0.5" />
                       <span className="text-[11px] leading-tight font-medium">
                         {bundle.includesPredecessor}
                       </span>
@@ -174,7 +181,7 @@ function ServicesPage() {
                         RM {bundle.discountedPriceMYR}
                       </span>
                     </div>
-                    <div className="text-[10px] font-mono text-emerald-400 text-right">
+                    <div className="text-[10px] font-mono text-orange-600 text-right">
                       25% total discount applied
                     </div>
                   </div>
@@ -282,8 +289,8 @@ function ServicesPage() {
             <h2 className="text-2xl sm:text-3xl font-bold text-foreground">
               Tier 2: Advanced Infrastructure &amp; Scale Systems
             </h2>
-            <div className="rounded-md border border-cyan-500/30 bg-cyan-950/20 px-3.5 py-2.5 text-xs font-mono text-cyan-300 flex items-center gap-2">
-              <CheckCircle2 className="h-4 w-4 shrink-0 text-cyan-400" />
+            <div className="rounded-md border border-orange-200 bg-orange-50/90 px-3.5 py-2.5 text-xs font-mono text-orange-700 flex items-center gap-2">
+              <CheckCircle2 className="h-4 w-4 shrink-0 text-orange-500" />
               <span>
                 <strong>Clear Value Proposition:</strong> Tier 2 includes{" "}
                 <strong>Everything in Tier 1</strong> plus the 5 advanced high-concurrency systems
@@ -347,11 +354,11 @@ function ServicesPage() {
                 Tier 3 Master Add-Ons
               </span>
               <h3 className="text-xl font-bold text-foreground flex items-center gap-2">
-                <Zap className="h-5 w-5 text-emerald-400" />
+                <Zap className="h-5 w-5 text-orange-500" />
                 Tier 3: Specialized Enterprise Add-Ons (Tier 2 + Sovereign Add-ons)
               </h3>
-              <div className="rounded-md border border-emerald-500/30 bg-emerald-950/20 px-3.5 py-2 text-xs font-mono text-emerald-300 flex items-center gap-2">
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />
+              <div className="rounded-md border border-orange-200 bg-orange-50/90 px-3.5 py-2 text-xs font-mono text-orange-700 flex items-center gap-2">
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-orange-500" />
                 <span>
                   <strong>Full Sovereign Master Suite:</strong> Tier 3 includes{" "}
                   <strong>All Tier 1 &amp; Tier 2 systems</strong> plus all 4 specialized mission
@@ -377,6 +384,70 @@ function ServicesPage() {
             </div>
           </div>
         </section>
+
+        {/* ── Marketing Flyers with Real People (1 Flyer per Offering) ── */}
+        <section id="marketing-flyers" className="space-y-8">
+          <div className="border-b border-border/80 pb-4 flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div className="space-y-1">
+              <div className="inline-flex items-center gap-2 rounded-full border border-border bg-secondary px-3 py-1 text-xs font-mono text-muted-foreground mb-1">
+                <Users className="h-3.5 w-3.5 text-foreground" />
+                <span>Human-Led Engineering &amp; Shareable Flyers</span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-bold text-foreground">
+                Marketing Flyers for Every Offering
+              </h2>
+              <p className="text-xs sm:text-sm text-muted-foreground">
+                Meet the real engineers, architects, and consultants behind every SKAND Technologies
+                offering. Click <strong>Flyer</strong> on any card to open a clean printable
+                marketing flyer.
+              </p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {allOfferings.map((offering) => (
+              <MarketingFlyerCard
+                key={offering.id}
+                offering={offering}
+                onPrint={(item) => setSelectedFlyer(item)}
+              />
+            ))}
+          </div>
+        </section>
+
+        {/* Printable Flyer Modal */}
+        {selectedFlyer && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-orange-950/35 p-4 backdrop-blur-sm">
+            <div className="relative max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-2xl bg-white p-4 shadow-2xl">
+              <div className="no-print mb-3 flex items-center justify-between border-b border-orange-100 pb-2">
+                <span className="font-mono text-xs font-semibold text-orange-700">
+                  Printable Marketing Flyer — {selectedFlyer.title}
+                </span>
+                <div className="flex items-center gap-2">
+                  <Button
+                    type="button"
+                    size="sm"
+                    onClick={() => window.print()}
+                    className="text-xs"
+                  >
+                    <Printer className="mr-1.5 h-3.5 w-3.5" />
+                    Print / Save PDF
+                  </Button>
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    onClick={() => setSelectedFlyer(null)}
+                    aria-label="Close flyer preview"
+                  >
+                    <X className="h-4 w-4" />
+                  </Button>
+                </div>
+              </div>
+              <MarketingFlyerCard offering={selectedFlyer} />
+            </div>
+          </div>
+        )}
 
         {/* ── Engagement CTA ── */}
         <section className="rounded-2xl border border-border bg-card p-8 sm:p-12 text-center space-y-6">
