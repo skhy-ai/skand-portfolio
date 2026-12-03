@@ -83,6 +83,9 @@ function WorkPage() {
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-border/80 pb-6">
             <div className="space-y-1">
               <div className="flex items-center gap-2">
+                <span className="rounded-full border border-teal-300 bg-teal-50 px-2.5 py-0.5 text-[10px] font-mono font-semibold uppercase text-teal-800">
+                  SKAND Sibling Company
+                </span>
                 <span className="rounded-sm bg-secondary px-2 py-0.5 text-[10px] font-mono uppercase text-muted-foreground">
                   Web Development &amp; AI Platform
                 </span>
@@ -160,6 +163,9 @@ function WorkPage() {
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-border/80 pb-6">
             <div className="space-y-1">
               <div className="flex items-center gap-2">
+                <span className="rounded-full border border-teal-300 bg-teal-50 px-2.5 py-0.5 text-[10px] font-mono font-semibold uppercase text-teal-800">
+                  SKAND Sibling Company
+                </span>
                 <span className="rounded-sm bg-secondary px-2 py-0.5 text-[10px] font-mono uppercase text-muted-foreground">
                   Defense Intelligence &amp; Sovereign AI
                 </span>
@@ -347,6 +353,9 @@ function WorkPage() {
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-border/80 pb-6">
             <div className="space-y-1">
               <div className="flex items-center gap-2">
+                <span className="rounded-full border border-orange-500 bg-orange-600 px-2.5 py-0.5 text-[10px] font-mono font-semibold uppercase text-white">
+                  Client
+                </span>
                 <span className="rounded-sm bg-secondary px-2 py-0.5 text-[10px] font-mono uppercase text-muted-foreground">
                   Fintech &amp; Institutional Capital
                 </span>
@@ -449,6 +458,9 @@ function WorkPage() {
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-border/80 pb-6">
             <div className="space-y-1">
               <div className="flex items-center gap-2">
+                <span className="rounded-full border border-orange-500 bg-orange-600 px-2.5 py-0.5 text-[10px] font-mono font-semibold uppercase text-white">
+                  Client
+                </span>
                 <span className="rounded-sm bg-secondary px-2 py-0.5 text-[10px] font-mono uppercase text-muted-foreground">
                   Deep Tech &amp; Clean Energy
                 </span>
@@ -611,6 +623,9 @@ function WorkPage() {
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-border/80 pb-6">
             <div className="space-y-1">
               <div className="flex items-center gap-2">
+                <span className="rounded-full border border-teal-300 bg-teal-50 px-2.5 py-0.5 text-[10px] font-mono font-semibold uppercase text-teal-800">
+                  SKAND Sibling Company
+                </span>
                 <span className="rounded-sm bg-secondary px-2 py-0.5 text-[10px] font-mono uppercase text-muted-foreground">
                   Cybersecurity &amp; Post-Quantum
                 </span>
@@ -745,12 +760,20 @@ function WorkPage() {
                   protection.
                 </p>
               </div>
-              <div className="pt-3 border-t border-border/60">
+              <div className="pt-3 border-t border-border/60 flex items-center justify-between gap-2 text-xs">
+                <a
+                  href="https://github.com/skhy-ai/tami-cama"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-medium text-teal-700 hover:text-orange-600 hover:underline inline-flex items-center gap-1"
+                >
+                  GitHub Repository <ExternalLink className="h-3 w-3" />
+                </a>
                 <Link
                   to="/apps"
-                  className="text-xs font-medium text-foreground hover:underline inline-flex items-center gap-1"
+                  className="font-medium text-foreground hover:underline inline-flex items-center gap-1"
                 >
-                  Explore TAMI-CAMA Architecture <ArrowRight className="h-3 w-3" />
+                  Architecture <ArrowRight className="h-3 w-3" />
                 </Link>
               </div>
             </div>
@@ -770,12 +793,20 @@ function WorkPage() {
                   local Kyber-1024 encryption with zero cloud telemetry.
                 </p>
               </div>
-              <div className="pt-3 border-t border-border/60">
+              <div className="pt-3 border-t border-border/60 flex items-center justify-between gap-2 text-xs">
+                <a
+                  href="https://github.com/skhy-ai/ultrasudo"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-medium text-teal-700 hover:text-orange-600 hover:underline inline-flex items-center gap-1"
+                >
+                  GitHub Repository <ExternalLink className="h-3 w-3" />
+                </a>
                 <Link
                   to="/apps"
-                  className="text-xs font-medium text-foreground hover:underline inline-flex items-center gap-1"
+                  className="font-medium text-foreground hover:underline inline-flex items-center gap-1"
                 >
-                  Explore Ultrasudo Suite <ArrowRight className="h-3 w-3" />
+                  Suite Details <ArrowRight className="h-3 w-3" />
                 </Link>
               </div>
             </div>

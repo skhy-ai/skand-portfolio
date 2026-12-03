@@ -377,10 +377,10 @@ function RootComponent() {
               </div>
             </div>
 
-            {/* Client Systems */}
+            {/* Clients & Sibling Companies */}
             <div className="lg:col-span-3 space-y-3">
               <h4 className="text-xs font-mono font-semibold uppercase tracking-[0.2em] text-foreground">
-                Client Systems
+                Clients &amp; Sibling Companies
               </h4>
               <ul className="space-y-2 text-xs">
                 {COMPANY_INFO.clients.map((c) => (
@@ -391,7 +391,12 @@ function RootComponent() {
                       rel="noopener noreferrer"
                       className="group flex items-center justify-between text-muted-foreground hover:text-foreground transition-colors"
                     >
-                      <span>{c.name}</span>
+                      <span>
+                        {c.name}{" "}
+                        <span className="text-[10px] font-mono opacity-75">
+                          ({c.relationship === "Client" ? "Client" : "Sibling"})
+                        </span>
+                      </span>
                       <ExternalLink className="h-3 w-3 opacity-0 group-hover:opacity-100 transition-opacity" />
                     </a>
                   </li>

@@ -9,12 +9,14 @@
 - [Interactive Simulators & Open Source](https://skand.systems/apps): Live GeoHy Lithographic Reactor Simulator, Skhy AI planners, and open-source architectures (TAMI-CAMA, Ultrasudo).
 - [Contact & Corporate Directory](https://skand.systems/contact): Direct email, WhatsApp, phone, and registered office addresses in Kuala Lumpur and India.
 
-## Featured Web Platforms
-- **AI Middleware** (https://aimiddleware.io): Full-stack web control plane and developer gateway for multi-model AI routing, Model Context Protocol (MCP) tool orchestration, and live inference telemetry.
-- **Skhy AI** (https://skhy.systems): Autonomous systems & jamming-resilient defense intelligence powered by the Vidur execution plane.
-- **Swarn Capital** (https://swarncapital.com): Institutional capital & sovereign state financing platform.
-- **GeoHy** (https://geohy.com): Geological hydrogen & lithospheric reactor modeling platform.
-- **SecureShieldPQ** (https://shieldpq.com): Zero-cloud-egress workstation threat sentinel & post-quantum DAST auditor.
+## Client Platforms
+- **Swarn Capital** (https://swarncapital.com): Client — Institutional capital & sovereign state financing platform.
+- **GeoHy** (https://geohy.com): Client — Geological hydrogen & lithospheric reactor modeling platform.
+
+## SKAND Technologies Sibling Companies
+- **AI Middleware** (https://aimiddleware.io): Sibling Company — Full-stack web control plane and developer gateway for multi-model AI routing, Model Context Protocol (MCP) tool orchestration, and live inference telemetry.
+- **Skhy AI** (https://skhy.systems): Sibling Company — Autonomous systems & jamming-resilient defense intelligence powered by the Vidur execution plane.
+- **SecureShieldPQ** (https://shieldpq.com): Sibling Company — Zero-cloud-egress workstation threat sentinel & post-quantum DAST auditor.
 
 ## Core Web Development Offerings (MYR)
 - **Website & Web Application Development**: From RM 3,000 — Custom React / TanStack web apps, SSR/SSG speed optimization, SEO, and continuous deployment.

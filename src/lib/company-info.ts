@@ -64,6 +64,7 @@ export const COMPANY_INFO = {
     {
       id: "aimiddleware",
       name: "AI Middleware",
+      relationship: "SKAND Sibling Company" as const,
       url: "https://aimiddleware.io",
       domain: "aimiddleware.io",
       tagline: "Web Development & Autonomous Multi-Agent AI Orchestration",
@@ -81,6 +82,7 @@ export const COMPANY_INFO = {
     {
       id: "skhy",
       name: "Skhy AI",
+      relationship: "SKAND Sibling Company" as const,
       url: "https://skhy.systems",
       domain: "skhy.systems",
       tagline: "Autonomous Systems Simplified & Jamming-Resilient Defense Intelligence",
@@ -100,6 +102,7 @@ export const COMPANY_INFO = {
     {
       id: "swarn",
       name: "Swarn Capital",
+      relationship: "Client" as const,
       url: "https://swarncapital.com",
       domain: "swarncapital.com",
       tagline: "Institutional Capital & Sovereign State Financing",
@@ -117,6 +120,7 @@ export const COMPANY_INFO = {
     {
       id: "geohy",
       name: "GeoHy",
+      relationship: "Client" as const,
       url: "https://geohy.com",
       domain: "geohy.com",
       tagline: "Geological Hydrogen & Lithospheric Reactors",
@@ -136,6 +140,7 @@ export const COMPANY_INFO = {
     {
       id: "shieldpq",
       name: "SecureShieldPQ",
+      relationship: "SKAND Sibling Company" as const,
       url: "https://shieldpq.com",
       domain: "shieldpq.com",
       tagline: "Be Quantum Ready — Workstation Threat Sentinel & DAST Auditor",
@@ -213,7 +218,8 @@ export const COMPANY_INFO = {
         "Strawberry GraphQL",
         "HDF5",
       ],
-      status: "Verified Open Source Architecture",
+      repoUrl: "https://github.com/skhy-ai/tami-cama",
+      status: "Public GitHub Repository",
     },
     {
       id: "ultrasudo",
@@ -229,7 +235,8 @@ export const COMPANY_INFO = {
         "Zero-tracking feeds stripped of telemetry, corporate tracking, and analytic scripts",
       ],
       techStack: ["React 19", "Rust", "Tauri", "Electron", "Kyber-1024 PQC", "Chart.js"],
-      status: "Verified Open Source Architecture",
+      repoUrl: "https://github.com/skhy-ai/ultrasudo",
+      status: "Public GitHub Repository",
     },
     {
       id: "wsl-cleaner",

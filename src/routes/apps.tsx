@@ -451,6 +451,14 @@ function AppsPage() {
                   <span className="rounded-md border border-border bg-background px-3 py-1 text-xs font-mono text-foreground">
                     Rust + Three.js + Protobuf
                   </span>
+                  <a
+                    href="https://github.com/skhy-ai/tami-cama"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-md border border-teal-300 bg-teal-50 px-3 py-1 text-xs font-medium text-teal-800 hover:bg-teal-100 transition-colors"
+                  >
+                    GitHub Repo <ExternalLink className="h-3 w-3" />
+                  </a>
                 </div>
               </div>
 
@@ -554,6 +562,14 @@ function AppsPage() {
                   <span className="rounded-md border border-border bg-background px-3 py-1 text-xs font-mono text-foreground">
                     React 19 + Rust + Tauri
                   </span>
+                  <a
+                    href="https://github.com/skhy-ai/ultrasudo"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-md border border-teal-300 bg-teal-50 px-3 py-1 text-xs font-medium text-teal-800 hover:bg-teal-100 transition-colors"
+                  >
+                    GitHub Repo <ExternalLink className="h-3 w-3" />
+                  </a>
                 </div>
               </div>
 

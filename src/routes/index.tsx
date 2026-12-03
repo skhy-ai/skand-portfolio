@@ -140,10 +140,10 @@ function IndexPage() {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
               <span className="font-mono text-xs uppercase tracking-[0.25em] text-teal-700 block mb-1">
-                Web Development &amp; Production Deployments
+                Clients &amp; SKAND Group Platforms
               </span>
               <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-                Featured Web Platforms &amp; Client Work
+                Client Work &amp; SKAND Sibling Companies
               </h2>
             </div>
             <Link
@@ -210,6 +210,16 @@ function IndexPage() {
                     {/* Category Overlay Tag */}
                     <div className="absolute top-3 left-3 rounded-md bg-white/95 backdrop-blur-md px-3 py-1 text-[11px] font-mono uppercase text-foreground border border-border shadow-md">
                       {client.category}
+                    </div>
+                    {/* Relationship Pill */}
+                    <div
+                      className={`absolute top-3 right-3 rounded-full px-2.5 py-0.5 text-[10px] font-mono font-semibold uppercase shadow-md border backdrop-blur-md ${
+                        client.relationship === "Client"
+                          ? "bg-orange-600/95 text-white border-orange-500"
+                          : "bg-teal-50/95 text-teal-800 border-teal-300"
+                      }`}
+                    >
+                      {client.relationship}
                     </div>
                   </div>
 
@@ -408,113 +418,6 @@ function IndexPage() {
                   <ArrowRight className="ml-1.5 h-3.5 w-3.5" />
                 </Button>
               </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── 4. Real SKHY Product Imagery Gallery ── */}
-      <section className="relative border-t border-border/80 bg-card/20 py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-14 space-y-3">
-            <span className="font-mono text-xs uppercase tracking-[0.25em] text-muted-foreground">
-              Physical Systems &amp; Situational Awareness
-            </span>
-            <h2 className="text-3xl font-bold tracking-tight text-foreground">
-              Defense Hardware &amp; Operational Network Planning
-            </h2>
-            <p className="text-xs sm:text-sm text-muted-foreground">
-              Real screenshots, telemetry topologies, and aerodynamic interceptor airframes
-              developed under the SKHY defense engineering umbrella.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {/* Image 1: Threat Awareness Planning Network */}
-            <div className="rounded-xl border border-border bg-card overflow-hidden card-hover flex flex-col">
-              <div className="relative aspect-video bg-black/60 overflow-hidden flex items-center justify-center border-b border-border/60">
-                <img
-                  src="/images/products/threat-awareness/threat-awareness-planning-network.png"
-                  alt="SKHY Threat Awareness Planning Network"
-                  className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
-                  loading="lazy"
-                />
-              </div>
-              <div className="p-4 space-y-1.5 flex-1 flex flex-col justify-between">
-                <div>
-                  <div className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground">
-                    Situational Awareness HUD
-                  </div>
-                  <h4 className="text-sm font-bold text-foreground">
-                    Threat Awareness Planning Network
-                  </h4>
-                  <p className="text-xs text-muted-foreground/90 leading-relaxed mt-1">
-                    Multi-sensor grid topology mapping coastal radar, acoustic arrays, and
-                    jamming-resilient telemetry nodes.
-                  </p>
-                </div>
-                <div className="pt-2 text-[10px] font-mono text-foreground flex items-center gap-1">
-                  <CheckCircle2 className="h-3 w-3 text-emerald-400" /> Operational in Skhy AI
-                </div>
-              </div>
-            </div>
-
-            {/* Image 2: Delta Wing Interceptor Airframe */}
-            <div className="rounded-xl border border-border bg-card overflow-hidden card-hover flex flex-col">
-              <div className="relative aspect-video bg-black/60 overflow-hidden flex items-center justify-center border-b border-border/60">
-                <img
-                  src="/images/products/delta_wing_drone.png"
-                  alt="SKHY Delta Wing Drone Airframe"
-                  className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
-                  loading="lazy"
-                />
-              </div>
-              <div className="p-4 space-y-1.5 flex-1 flex flex-col justify-between">
-                <div>
-                  <div className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground">
-                    Aeronautical Defense Hardware
-                  </div>
-                  <h4 className="text-sm font-bold text-foreground">
-                    Delta Wing Interceptor Airframe
-                  </h4>
-                  <p className="text-xs text-muted-foreground/90 leading-relaxed mt-1">
-                    Autonomous long-endurance fixed-wing UAV platform designed for rapid border
-                    surveillance and acoustic intercept.
-                  </p>
-                </div>
-                <div className="pt-2 text-[10px] font-mono text-foreground flex items-center gap-1">
-                  <CheckCircle2 className="h-3 w-3 text-emerald-400" /> CFD aerodynamic validation
-                </div>
-              </div>
-            </div>
-
-            {/* Image 3: Coastal Planning Network */}
-            <div className="rounded-xl border border-border bg-card overflow-hidden card-hover flex flex-col">
-              <div className="relative aspect-video bg-black/60 overflow-hidden flex items-center justify-center border-b border-border/60">
-                <img
-                  src="/images/products/threat-awareness/coastal-planning.png"
-                  alt="SKHY Coastal Planning and Sensor Coverage"
-                  className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
-                  loading="lazy"
-                />
-              </div>
-              <div className="p-4 space-y-1.5 flex-1 flex flex-col justify-between">
-                <div>
-                  <div className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground">
-                    RF &amp; Radar Geo-Coverage
-                  </div>
-                  <h4 className="text-sm font-bold text-foreground">
-                    Coastal Intercept &amp; Surveillance Mesh
-                  </h4>
-                  <p className="text-xs text-muted-foreground/90 leading-relaxed mt-1">
-                    Predictive threat vector analysis estimating hostile ETA, radar blindspot
-                    elimination, and automated BOM generation.
-                  </p>
-                </div>
-                <div className="pt-2 text-[10px] font-mono text-foreground flex items-center gap-1">
-                  <CheckCircle2 className="h-3 w-3 text-emerald-400" /> Real-time edge compute
-                </div>
-              </div>
             </div>
           </div>
         </div>
@@ -721,23 +624,22 @@ function IndexPage() {
                     </div>
 
                     <div className="flex items-center gap-3">
-                      {project.repoUrl ? (
+                      {project.repoUrl && (
                         <a
                           href={project.repoUrl}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center gap-1 text-[11px] font-medium text-foreground hover:underline"
+                          className="inline-flex items-center gap-1 text-[11px] font-medium text-teal-700 hover:text-orange-600 hover:underline"
                         >
-                          GitHub <ExternalLink className="h-2.5 w-2.5" />
+                          GitHub Repo <ExternalLink className="h-2.5 w-2.5" />
                         </a>
-                      ) : (
-                        <Link
-                          to="/apps"
-                          className="inline-flex items-center gap-1 text-[11px] font-medium text-foreground hover:underline"
-                        >
-                          Architecture Details <ArrowRight className="h-2.5 w-2.5" />
-                        </Link>
                       )}
+                      <Link
+                        to="/apps"
+                        className="inline-flex items-center gap-1 text-[11px] font-medium text-foreground hover:underline"
+                      >
+                        Architecture Details <ArrowRight className="h-2.5 w-2.5" />
+                      </Link>
                     </div>
                   </div>
                 </div>
