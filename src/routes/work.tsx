@@ -70,8 +70,8 @@ function WorkPage() {
           </h1>
           <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
             Full-stack web development and high-assurance systems engineered for AI middleware
-            (aimiddleware.io), interactive live video (wevid.live), sovereign defense intelligence,
-            bilateral institutional capital, geochemical reactors, and quantum-ready security.
+            (aimiddleware.io), sovereign defense intelligence, bilateral institutional capital,
+            geochemical reactors, and quantum-ready security.
           </p>
         </div>
 
@@ -145,81 +145,6 @@ function WorkPage() {
               <img
                 src="/images/websites/aimiddleware-preview.png"
                 alt="aimiddleware.io web platform preview"
-                className="w-full aspect-[16/10] object-cover object-top"
-                loading="lazy"
-              />
-            </div>
-          </div>
-        </section>
-
-        {/* ── Case Study: WeVid Live (wevid.live) ── */}
-        <section
-          id="wevid"
-          className="rounded-2xl border border-border bg-card p-6 sm:p-10 space-y-8"
-        >
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-border/80 pb-6">
-            <div className="space-y-1">
-              <div className="flex items-center gap-2">
-                <span className="rounded-sm bg-secondary px-2 py-0.5 text-[10px] font-mono uppercase text-muted-foreground">
-                  Web Development &amp; Live Video
-                </span>
-                <span className="text-xs font-mono text-foreground flex items-center gap-1">
-                  <span className="h-1.5 w-1.5 rounded-full bg-foreground" /> Live Web Platform
-                </span>
-              </div>
-              <h2 className="text-2xl sm:text-3xl font-bold text-foreground">
-                WeVid Live — Real-Time Interactive Web Video Platform
-              </h2>
-              <p className="text-xs font-mono text-muted-foreground">
-                Domain:{" "}
-                <a
-                  href="https://wevid.live"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-foreground hover:underline"
-                >
-                  wevid.live
-                </a>
-              </p>
-            </div>
-            <a
-              href="https://wevid.live"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="shrink-0 inline-flex items-center gap-2 rounded-md bg-foreground px-4 py-2 text-xs font-medium text-background hover:bg-foreground/90 transition-colors"
-            >
-              Visit Live Platform <ExternalLink className="h-3.5 w-3.5" />
-            </a>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-6 space-y-4 text-xs sm:text-sm text-muted-foreground leading-relaxed">
-              <p>
-                <strong>wevid.live</strong> is a high-concurrency live streaming web application
-                built for creators, interactive broadcasts, and real-time audience engagement with
-                sub-second chat and creator monetization.
-              </p>
-              <ul className="space-y-2.5">
-                <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="h-4 w-4 text-foreground shrink-0 mt-0.5" />
-                  <span>
-                    <strong className="text-foreground">Adaptive Web Video Player:</strong>{" "}
-                    Low-latency HLS/WebRTC playback with live polls and interactive overlays.
-                  </span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="h-4 w-4 text-foreground shrink-0 mt-0.5" />
-                  <span>
-                    <strong className="text-foreground">Creator Studio &amp; Stripe Billing:</strong>{" "}
-                    Real-time WebSocket chat, viewer analytics, and subscription payouts.
-                  </span>
-                </li>
-              </ul>
-            </div>
-            <div className="lg:col-span-6 overflow-hidden rounded-xl border border-border bg-orange-50 shadow-md">
-              <img
-                src="/images/websites/wevid-preview.jpg"
-                alt="wevid.live interactive video platform preview"
                 className="w-full aspect-[16/10] object-cover object-top"
                 loading="lazy"
               />

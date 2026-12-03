@@ -103,12 +103,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "Corporate portfolio of SKAND Technologies (SKAND TECHNOLOGIES SDN BHD, Kuala Lumpur & SKAND DEV TECHNOLOGIES OPC PVT LTD). Full-stack web development, AI middleware (aimiddleware.io), live streaming platforms (wevid.live), and custom digital engineering.",
+          "Corporate portfolio of SKAND Technologies (SKAND TECHNOLOGIES SDN BHD, Kuala Lumpur & SKAND DEV TECHNOLOGIES OPC PVT LTD). Full-stack web development, AI middleware (aimiddleware.io), and custom digital engineering.",
       },
       {
         name: "keywords",
         content:
-          "SKAND Technologies, Web Development, aimiddleware.io, wevid.live, SKAND.SYSTEMS, Skhy AI, Swarn Capital, GeoHy, SecureShieldPQ, React, TypeScript, Kuala Lumpur",
+          "SKAND Technologies, Web Development, aimiddleware.io, SKAND.SYSTEMS, Skhy AI, Swarn Capital, GeoHy, SecureShieldPQ, React, TypeScript, Kuala Lumpur",
       },
       { name: "author", content: "SKAND Technologies" },
       {
@@ -119,7 +119,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         property: "og:description",
         content:
-          "Full-stack web development, AI middleware (aimiddleware.io), interactive live video platforms (wevid.live), and institutional web engineering.",
+          "Full-stack web development, AI middleware (aimiddleware.io), and institutional web engineering.",
       },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "SKAND Technologies" },
@@ -128,7 +128,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "twitter:description",
         content:
-          "Explore SKAND Technologies web development & client platforms: aimiddleware.io, wevid.live, Skhy AI, Swarn Capital, GeoHy, and SecureShieldPQ.",
+          "Explore SKAND Technologies web development & client platforms: aimiddleware.io, Skhy AI, Swarn Capital, GeoHy, and SecureShieldPQ.",
       },
     ],
     links: [
@@ -142,6 +142,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap",
       },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "alternate", type: "text/plain", href: "/llms.txt", title: "LLMs.txt" },
     ],
   }),
   shellComponent: RootShell,
@@ -150,11 +151,63 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   errorComponent: ErrorComponent,
 });
 
+const STRUCTURED_DATA = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://skand.systems/#organization",
+      name: "SKAND Technologies",
+      legalName: "SKAND TECHNOLOGIES SDN BHD",
+      url: "https://skand.systems",
+      email: "contact@skhy.systems",
+      telephone: "+601116370315",
+      description:
+        "Full-stack web development studio engineering custom React & TypeScript web applications, AI execution middleware (aimiddleware.io), and institutional digital platforms.",
+      address: [
+        {
+          "@type": "PostalAddress",
+          streetAddress: "1-19-03, Menara Bangkok Bank, Laman Sentral Berjaya, No. 105, Jalan Ampang",
+          addressLocality: "Kuala Lumpur",
+          postalCode: "50450",
+          addressCountry: "MY",
+        },
+        {
+          "@type": "PostalAddress",
+          streetAddress: "1386, Sheshpur",
+          addressLocality: "Maharajganj",
+          addressRegion: "Uttar Pradesh",
+          postalCode: "273151",
+          addressCountry: "IN",
+        },
+      ],
+      sameAs: [
+        "https://aimiddleware.io",
+        "https://skhy.systems",
+        "https://swarncapital.com",
+        "https://geohy.com",
+        "https://shieldpq.com",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://skand.systems/#website",
+      url: "https://skand.systems",
+      name: "SKAND Technologies",
+      publisher: { "@id": "https://skand.systems/#organization" },
+    },
+  ],
+};
+
 function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <head>
         <HeadContent />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUCTURED_DATA) }}
+        />
       </head>
       <body className="min-h-screen bg-background text-foreground antialiased selection:bg-foreground selection:text-background flex flex-col">
         {children}
@@ -182,18 +235,18 @@ function RootComponent() {
       <CloudBackdrop />
       <div className="relative z-10 flex min-h-screen flex-col">
       {/* Sticky Executive Navigation Bar */}
-      <header className="no-print sticky top-0 z-50 w-full border-b border-border/80 bg-white/80 backdrop-blur-md transition-all">
+      <header className="no-print sticky top-0 z-50 w-full border-b border-teal-200/80 bg-white/80 backdrop-blur-md transition-all">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           {/* Brand Logo */}
           <Link to="/" className="group flex items-center gap-3">
-            <div className="flex h-8 w-8 items-center justify-center rounded-sm bg-foreground text-background font-mono text-sm font-bold tracking-tighter transition-transform group-hover:scale-105">
+            <div className="flex h-8 w-8 items-center justify-center rounded-sm bg-gradient-to-br from-teal-500 to-orange-500 text-white font-mono text-sm font-bold tracking-tighter transition-transform group-hover:scale-105 shadow-xs">
               SK
             </div>
             <div className="flex flex-col">
-              <span className="font-display text-sm font-bold tracking-wider text-foreground group-hover:text-muted-foreground transition-colors">
-                SKAND<span className="text-muted-foreground">.SYSTEMS</span>
+              <span className="font-display text-sm font-bold tracking-wider text-foreground group-hover:text-teal-700 transition-colors">
+                SKAND<span className="text-teal-600">.SYSTEMS</span>
               </span>
-              <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-muted-foreground/80">
+              <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-teal-700/80">
                 Technologies
               </span>
             </div>
@@ -298,8 +351,7 @@ function RootComponent() {
               </div>
               <p className="text-xs leading-relaxed text-muted-foreground max-w-sm">
                 Full-stack web development studio engineering high-performance web applications, AI
-                middleware platforms (aimiddleware.io), live streaming systems (wevid.live), and
-                institutional digital portals.
+                middleware platforms (aimiddleware.io), and institutional digital portals.
               </p>
               <div className="pt-2 text-[11px] font-mono text-muted-foreground flex flex-col gap-1">
                 <span>

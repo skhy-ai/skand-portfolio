@@ -33,7 +33,7 @@ if (fs.existsSync(distDir)) {
 }
 
 // 3. Verify key assets
-const checks = ["favicon.ico", "favicon.svg", "robots.txt", "sitemap.xml"];
+const checks = ["favicon.ico", "favicon.svg", "robots.txt", "sitemap.xml", "llms.txt"];
 for (const target of [distDir, distClientDir]) {
   if (fs.existsSync(target)) {
     for (const file of checks) {

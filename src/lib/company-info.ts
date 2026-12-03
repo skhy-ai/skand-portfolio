@@ -13,7 +13,7 @@ export const COMPANY_INFO = {
   brand: "SKAND.SYSTEMS",
   tagline: "Full-Stack Web Development, AI Middleware & High-Performance Digital Platforms",
   description:
-    "Specialized web development studio engineering custom React & TypeScript web applications, AI execution middleware (aimiddleware.io), interactive live video platforms (wevid.live), and institutional portals.",
+    "Specialized web development studio engineering custom React & TypeScript web applications, AI execution middleware (aimiddleware.io), and institutional portals.",
 
   // Malaysia International Sales Office & Entity
   malaysiaEntity: {
@@ -77,23 +77,6 @@ export const COMPANY_INFO = {
       ],
       image: null,
       previewImage: "/images/websites/aimiddleware-preview.png",
-    },
-    {
-      id: "wevid",
-      name: "WeVid Live",
-      url: "https://wevid.live",
-      domain: "wevid.live",
-      tagline: "Web Development & Real-Time Interactive Video Streaming",
-      category: "Web Development & Live Video",
-      summary:
-        "High-concurrency live video web platform engineered for interactive broadcasts, low-latency creator streams, and real-time audience engagement.",
-      highlights: [
-        "Low-latency web video player with adaptive bitrate delivery",
-        "Real-time WebSocket chat, live reactions & creator studio dashboard",
-        "Scalable cloud media pipeline with Stripe creator monetization",
-      ],
-      image: null,
-      previewImage: "/images/websites/wevid-preview.jpg",
     },
     {
       id: "skhy",

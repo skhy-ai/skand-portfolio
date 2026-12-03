@@ -32,13 +32,13 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Official corporate portfolio of SKAND Technologies. Full-stack web development for aimiddleware.io, wevid.live, Skhy AI, Swarn Capital, GeoHy, and SecureShieldPQ. Based in Kuala Lumpur, Malaysia & Pune, India.",
+          "Official corporate portfolio of SKAND Technologies. Full-stack web development for aimiddleware.io, Skhy AI, Swarn Capital, GeoHy, and SecureShieldPQ. Based in Kuala Lumpur, Malaysia & Pune, India.",
       },
       { property: "og:title", content: "SKAND Technologies — Web Development & Digital Platforms" },
       {
         property: "og:description",
         content:
-          "Engineering custom web applications, AI middleware (aimiddleware.io), live video platforms (wevid.live), and high-assurance institutional web systems.",
+          "Engineering custom web applications, AI middleware (aimiddleware.io), and high-assurance institutional web systems.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://skand.systems" },
@@ -66,8 +66,8 @@ function IndexPage() {
       <section className="relative mx-auto max-w-7xl px-4 pt-20 pb-16 sm:px-6 lg:px-8 lg:pt-28 lg:pb-24">
         <div className="mx-auto max-w-3xl text-center space-y-6">
           {/* Top Pill */}
-          <div className="inline-flex items-center gap-2 rounded-full border border-border/80 bg-secondary/70 px-3.5 py-1 text-xs font-mono text-muted-foreground backdrop-blur-xs">
-            <span className="flex h-1.5 w-1.5 rounded-full bg-foreground animate-pulse" />
+          <div className="inline-flex items-center gap-2 rounded-full border border-teal-300/90 bg-teal-50/90 px-3.5 py-1 text-xs font-mono text-teal-800 backdrop-blur-xs shadow-xs">
+            <span className="flex h-1.5 w-1.5 rounded-full bg-teal-500 animate-pulse" />
             <span>Full-Stack Web Development &amp; Custom Digital Platforms</span>
           </div>
 
@@ -79,8 +79,8 @@ function IndexPage() {
           {/* Subtitle */}
           <p className="text-base sm:text-lg leading-relaxed text-muted-foreground font-normal max-w-2xl mx-auto">
             SKAND Technologies is a specialized web development studio building custom React &amp;
-            TypeScript web platforms, AI middleware (aimiddleware.io), interactive live video
-            platforms (wevid.live), and institutional web systems.
+            TypeScript web platforms, AI middleware (aimiddleware.io), and institutional web
+            systems.
           </p>
 
           {/* CTA Buttons */}
@@ -135,11 +135,11 @@ function IndexPage() {
       </section>
 
       {/* ── 2. The Featured Client Platforms Banner ── */}
-      <section className="relative border-y border-border/80 bg-white/60 py-16 backdrop-blur-xs">
+      <section className="relative border-y border-teal-200/80 bg-teal-50/35 py-16 backdrop-blur-xs">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
-              <span className="font-mono text-xs uppercase tracking-[0.25em] text-muted-foreground block mb-1">
+              <span className="font-mono text-xs uppercase tracking-[0.25em] text-teal-700 block mb-1">
                 Web Development &amp; Production Deployments
               </span>
               <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
@@ -148,18 +148,18 @@ function IndexPage() {
             </div>
             <Link
               to="/work"
-              className="text-xs font-medium text-foreground hover:underline inline-flex items-center gap-1"
+              className="text-xs font-medium text-teal-700 hover:text-orange-600 hover:underline inline-flex items-center gap-1"
             >
               Read comprehensive case studies <ArrowRight className="h-3 w-3" />
             </Link>
           </div>
 
-          {/* 4 Client Platforms with Real Website Screenshots in Browser Chrome - Expanded & Prominent Layout */}
+          {/* Client Platforms with Real Website Screenshots in Browser Chrome */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
             {COMPANY_INFO.clients.map((client) => (
               <div
                 key={client.id}
-                className="group relative flex flex-col justify-between rounded-2xl border border-border/90 bg-card/90 overflow-hidden shadow-xl card-hover transition-all duration-300 hover:border-foreground/40 hover:shadow-2xl"
+                className="group relative flex flex-col justify-between rounded-2xl border-2 border-orange-300 bg-orange-50/95 overflow-hidden shadow-xl card-hover transition-all duration-300 hover:border-orange-500 hover:shadow-2xl"
               >
                 <div>
                   {/* Browser Chrome Header */}

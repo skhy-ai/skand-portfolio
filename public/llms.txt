@@ -1,0 +1,31 @@
+# SKAND Technologies (skand.systems)
+
+> Full-stack web development studio and systems engineering practice delivering custom React & TypeScript web applications, AI execution middleware (aimiddleware.io), and institutional digital platforms. Operated by SKAND TECHNOLOGIES SDN BHD (Kuala Lumpur, Malaysia) and SKAND DEV TECHNOLOGIES (OPC) PVT LTD (India).
+
+## Primary Pages
+- [Overview & Web Development Portfolio](https://skand.systems/): Studio positioning, featured web platforms, and indicative MYR pricing overview.
+- [Client Work & Case Studies](https://skand.systems/work): Technical case studies for AI Middleware (aimiddleware.io), Skhy AI, Swarn Capital, GeoHy, and SecureShieldPQ.
+- [Services, Pricing & Marketing Flyers](https://skand.systems/services): Transparent MYR starting rates for Core Web Development, Stripe payments, PostgreSQL/Supabase databases, Authentication, Enterprise Infrastructure, and printable marketing flyers.
+- [Interactive Simulators & Open Source](https://skand.systems/apps): Live GeoHy Lithographic Reactor Simulator, Skhy AI planners, and open-source architectures (TAMI-CAMA, Ultrasudo).
+- [Contact & Corporate Directory](https://skand.systems/contact): Direct email, WhatsApp, phone, and registered office addresses in Kuala Lumpur and India.
+
+## Featured Web Platforms
+- **AI Middleware** (https://aimiddleware.io): Full-stack web control plane and developer gateway for multi-model AI routing, Model Context Protocol (MCP) tool orchestration, and live inference telemetry.
+- **Skhy AI** (https://skhy.systems): Autonomous systems & jamming-resilient defense intelligence powered by the Vidur execution plane.
+- **Swarn Capital** (https://swarncapital.com): Institutional capital & sovereign state financing platform.
+- **GeoHy** (https://geohy.com): Geological hydrogen & lithospheric reactor modeling platform.
+- **SecureShieldPQ** (https://shieldpq.com): Zero-cloud-egress workstation threat sentinel & post-quantum DAST auditor.
+
+## Core Web Development Offerings (MYR)
+- **Website & Web Application Development**: From RM 3,000 — Custom React / TanStack web apps, SSR/SSG speed optimization, SEO, and continuous deployment.
+- **Stripe & Payment Gateway Integration**: From RM 1,200 — Checkout, billing customer portal, webhooks, and subscription lifecycle.
+- **Database Architecture & Integration**: From RM 1,800 — PostgreSQL / Supabase / Drizzle ORM schema design, RLS policies, and backups.
+- **Authentication & Access Control**: From RM 1,200 — OAuth, magic links, JWT sessions, and role-based route guards.
+- **Enterprise & Mission-Grade Systems**: From RM 3,000+ to RM 8,500+ — High-concurrency web & desktop platforms, multi-currency rails, distributed pgvector clustering, SAML/SSO + post-quantum security, and interactive simulation LMS.
+
+## Corporate Entities & Contact
+- **International Sales Office**: SKAND TECHNOLOGIES SDN BHD (Reg: 202601038169 / 1700264-U), 1-19-03, Menara Bangkok Bank, Laman Sentral Berjaya, No. 105, Jalan Ampang, 50450 Kuala Lumpur, Malaysia.
+- **Global Headquarters & R&D**: SKAND DEV TECHNOLOGIES (OPC) PVT LTD (CIN: U62010UP2025OPC235270), 1386, Sheshpur, Maharajganj, Uttar Pradesh 273151, India.
+- **Email**: contact@skhy.systems | contact@skhysignal.com
+- **WhatsApp (Malaysia)**: +601116370315
+- **Phone (India)**: +91-9335193489
