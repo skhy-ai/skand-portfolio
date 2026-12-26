@@ -1,4 +1,23 @@
-import { CheckCircle2, Mail, MessageSquare, Printer, Globe } from "lucide-react";
+import {
+  CheckCircle2,
+  Mail,
+  MessageSquare,
+  Printer,
+  Globe,
+  Rocket,
+  Layers,
+  RefreshCw,
+  ShieldCheck,
+  FlaskConical,
+  CreditCard,
+  CalendarCheck,
+  LayoutDashboard,
+  Lock,
+  Database,
+  Bell,
+  Gauge,
+  type LucideIcon,
+} from "lucide-react";
 import { COMPANY_INFO } from "@/lib/company-info";
 import { Button } from "@/components/ui/button";
 
@@ -6,12 +25,39 @@ export interface FlyerOffering {
   id: string;
   title: string;
   startingPriceMYR: string;
+  pricePrefix?: string;
   description: string;
   deliverables: string[];
   flyerImage?: string;
   flyerLead?: string;
+  flyerBadges?: string[];
   tierLabel?: string;
 }
+
+const OFFERING_ICONS: Record<string, LucideIcon> = {
+  prototype: FlaskConical,
+  "launch-sprint": Rocket,
+  mvp: Layers,
+  retainer: RefreshCw,
+  audit: ShieldCheck,
+};
+
+const BADGE_ICONS: Record<string, LucideIcon> = {
+  FPX: CreditCard,
+  DuitNow: CreditCard,
+  Stripe: CreditCard,
+  "FPX / DuitNow / Stripe": CreditCard,
+  "Auth & Roles": Lock,
+  Dashboard: LayoutDashboard,
+  Subscriptions: RefreshCw,
+  Reporting: LayoutDashboard,
+  Bookings: CalendarCheck,
+  Database: Database,
+  "Email & WhatsApp": MessageSquare,
+  "Security Review": ShieldCheck,
+  Performance: Gauge,
+  Notifications: Bell,
+};
 
 interface MarketingFlyerCardProps {
   offering: FlyerOffering;
@@ -22,6 +68,13 @@ interface MarketingFlyerCardProps {
  * Printable, human-led marketing flyer card for a single service offering.
  */
 export function MarketingFlyerCard({ offering, onPrint }: MarketingFlyerCardProps) {
+  const OfferingIcon = OFFERING_ICONS[offering.id] ?? Rocket;
+  const priceLabel =
+    offering.pricePrefix === "fixed"
+      ? "Fixed Price"
+      : offering.pricePrefix === "from"
+        ? "Starting From"
+        : "Price";
   return (
     <article className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border-2 border-orange-200 bg-white/95 shadow-lg transition-all duration-300 hover:-translate-y-1 hover:border-orange-400 hover:shadow-xl">
       {/* Flyer Top Banner */}
@@ -39,7 +92,7 @@ export function MarketingFlyerCard({ offering, onPrint }: MarketingFlyerCardProp
         </span>
       </div>
 
-      {/* Real Human Photo Hero */}
+      {/* Illustrative persona photo hero (stock imagery, not an identified staff member) */}
       <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-orange-100 bg-orange-50">
         {offering.flyerImage ? (
           <img
@@ -49,9 +102,12 @@ export function MarketingFlyerCard({ offering, onPrint }: MarketingFlyerCardProp
             loading="lazy"
           />
         ) : null}
-        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-white/95 via-white/75 to-transparent px-4 pt-8 pb-2.5">
+        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-white/95 via-white/75 to-transparent px-4 pt-8 pb-2.5 flex items-end justify-between gap-2">
           <span className="inline-block rounded-md border border-orange-200 bg-white/95 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-orange-700 shadow-xs">
-            {offering.flyerLead || "Dedicated Engineering Lead • Kuala Lumpur"}
+            {offering.flyerLead || "SKAND Technologies Team • Kuala Lumpur"}
+          </span>
+          <span className="hidden sm:inline-block font-mono text-[9px] uppercase tracking-wider text-orange-600/80">
+            Illustrative photo
           </span>
         </div>
       </div>
@@ -60,10 +116,13 @@ export function MarketingFlyerCard({ offering, onPrint }: MarketingFlyerCardProp
       <div className="flex flex-1 flex-col justify-between p-5 space-y-4">
         <div className="space-y-3">
           <div className="flex items-baseline justify-between gap-2 border-b border-orange-100 pb-3">
-            <h3 className="text-lg font-bold leading-snug text-orange-600">{offering.title}</h3>
+            <h3 className="text-lg font-bold leading-snug text-orange-600 flex items-center gap-2">
+              <OfferingIcon className="h-5 w-5 shrink-0 text-orange-500" aria-hidden="true" />
+              {offering.title}
+            </h3>
             <div className="shrink-0 text-right">
               <span className="block font-mono text-[9px] uppercase tracking-wider text-orange-500">
-                Starting From
+                {priceLabel}
               </span>
               <span className="font-mono text-xl font-bold text-orange-700">
                 RM {offering.startingPriceMYR}
@@ -72,6 +131,23 @@ export function MarketingFlyerCard({ offering, onPrint }: MarketingFlyerCardProp
           </div>
 
           <p className="text-xs leading-relaxed text-orange-700/90">{offering.description}</p>
+
+          {offering.flyerBadges && offering.flyerBadges.length > 0 && (
+            <div className="flex flex-wrap gap-1.5" aria-label="Included payment and platform features">
+              {offering.flyerBadges.map((badge) => {
+                const BadgeIcon = BADGE_ICONS[badge] ?? CreditCard;
+                return (
+                  <span
+                    key={badge}
+                    className="inline-flex items-center gap-1 rounded-full border border-orange-300 bg-orange-100/80 px-2 py-0.5 font-mono text-[9px] font-bold uppercase tracking-wider text-orange-700"
+                  >
+                    <BadgeIcon className="h-3 w-3 text-orange-600" aria-hidden="true" />
+                    {badge}
+                  </span>
+                );
+              })}
+            </div>
+          )}
 
           <div className="space-y-1.5 pt-1">
             <span className="block font-mono text-[10px] font-semibold uppercase tracking-wider text-orange-600">

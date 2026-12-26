@@ -8,8 +8,7 @@ export function CloudBackdrop() {
       aria-hidden="true"
       className="no-print pointer-events-none fixed inset-0 z-0 overflow-hidden"
       style={{
-        background:
-          "linear-gradient(180deg, #ccfbf1 0%, #e0f7fa 28%, #f0fdfa 58%, #ffffff 100%)",
+        background: "linear-gradient(180deg, #ccfbf1 0%, #e0f7fa 28%, #f0fdfa 58%, #ffffff 100%)",
       }}
     >
       {/* Soft turquoise & warm-horizon atmospheric glows */}

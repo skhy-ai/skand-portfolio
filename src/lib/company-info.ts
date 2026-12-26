@@ -1,19 +1,12 @@
 // Centralized Single Source of Truth for SKAND Technologies Details & Legal Entities
-
-export interface LegalEntity {
-  title: string;
-  legalName: string;
-  registrationNo: string;
-  locations: string[];
-  registeredOffice?: string;
-}
+// Commercial offer + pricing per ADR-0001 (docs/decisions/0001-commercial-vs-labs-boundary-and-pricing.md)
 
 export const COMPANY_INFO = {
   name: "SKAND Technologies",
   brand: "SKAND.SYSTEMS",
-  tagline: "Full-Stack Web Development, AI Middleware & High-Performance Digital Platforms",
+  tagline: "Web Development Boutique — Transactional Platforms for MY/SEA",
   description:
-    "Specialized web development studio engineering custom React & TypeScript web applications, AI execution middleware (aimiddleware.io), and institutional portals.",
+    "Kuala Lumpur web development boutique building transactional platforms — e-commerce, subscription, booking and SaaS-lite with FPX/DuitNow/Stripe payments, auth and dashboards — plus white-label overflow development for MY/SG agencies.",
 
   // Malaysia International Sales Office & Entity
   malaysiaEntity: {
@@ -31,27 +24,10 @@ export const COMPANY_INFO = {
     mapsUrl: "https://maps.google.com/?q=Menara+Bangkok+Bank+Kuala+Lumpur",
   },
 
-  // India Headquarters & R&D Entity
-  indiaEntity: {
-    title: "Global Headquarters & R&D",
-    legalName: "SKAND DEV TECHNOLOGIES (OPC) PVT LTD",
-    cin: "U62010UP2025OPC235270",
-    locations: ["India"],
-    city: "Maharajganj",
-    state: "Uttar Pradesh",
-    postalCode: "273151",
-    country: "India",
-    registeredOffice: "1386, Sheshpur, Maharajganj, Uttar Pradesh 273151, India",
-    formattedAddress:
-      "1386, Sheshpur, Maharajganj, Uttar Pradesh 273151, India",
-  },
-
-  // Direct Communication
+  // Direct Communication (@skand.systems mailbox provisioned/verified before publishing — ADR-0001 Q-B)
   contact: {
-    primaryEmail: "contact@skhy.systems",
-    secondaryEmail: "contact@skhysignal.com",
-    inquiryEmail: "contact@skhy.systems",
-    phoneIndia: "+91-9335193489",
+    primaryEmail: "contact@skand.systems",
+    inquiryEmail: "contact@skand.systems",
     phoneMalaysia: "+601116370315",
     whatsappMalaysia: "+601116370315",
     whatsappUrl:
@@ -59,12 +35,17 @@ export const COMPANY_INFO = {
     website: "https://skand.systems",
   },
 
-  // Featured Client Platforms
+  // Portfolio entries. `relationship` is SSOT truth and must never be guessed:
+  // - GeoHy + Swarn Capital = "Client" (external client websites — NOT SKAND internal offerings)
+  // - aimiddleware.io / Skhy AI / SecureShieldPQ = "SKAND Sibling Company"
+  // `display` is the ADR-0001 portfolio-display classification:
+  //   commercial-case | portfolio-example | Labs-only (Sibling/internal only) | remove-pending-legal
   clients: [
     {
       id: "aimiddleware",
       name: "AI Middleware",
       relationship: "SKAND Sibling Company" as const,
+      display: "portfolio-example" as const,
       url: "https://aimiddleware.io",
       domain: "aimiddleware.io",
       tagline: "Web Development & Autonomous Multi-Agent AI Orchestration",
@@ -83,6 +64,7 @@ export const COMPANY_INFO = {
       id: "skhy",
       name: "Skhy AI",
       relationship: "SKAND Sibling Company" as const,
+      display: "Labs-only" as const,
       url: "https://skhy.systems",
       domain: "skhy.systems",
       tagline: "Autonomous Systems Simplified & Jamming-Resilient Defense Intelligence",
@@ -103,6 +85,7 @@ export const COMPANY_INFO = {
       id: "swarn",
       name: "Swarn Capital",
       relationship: "Client" as const,
+      display: "portfolio-example" as const,
       url: "https://swarncapital.com",
       domain: "swarncapital.com",
       tagline: "Institutional Capital & Sovereign State Financing",
@@ -121,6 +104,7 @@ export const COMPANY_INFO = {
       id: "geohy",
       name: "GeoHy",
       relationship: "Client" as const,
+      display: "portfolio-example" as const,
       url: "https://geohy.com",
       domain: "geohy.com",
       tagline: "Geological Hydrogen & Lithospheric Reactors",
@@ -141,6 +125,7 @@ export const COMPANY_INFO = {
       id: "shieldpq",
       name: "SecureShieldPQ",
       relationship: "SKAND Sibling Company" as const,
+      display: "Labs-only" as const,
       url: "https://shieldpq.com",
       domain: "shieldpq.com",
       tagline: "Be Quantum Ready — Workstation Threat Sentinel & DAST Auditor",
@@ -155,9 +140,34 @@ export const COMPANY_INFO = {
       image: null,
       previewImage: "/images/websites/shieldpq-preview.png",
     },
+    {
+      // Client confirmed by owner 2026-12-21 (supersedes earlier separate-company
+      // classification in ADR-0001); screenshot captured from the live site that day.
+      id: "stratoforge",
+      name: "Stratoforge",
+      relationship: "Client" as const,
+      display: "portfolio-example" as const,
+      url: "https://stratoforge.space",
+      domain: "stratoforge.space",
+      tagline: "Marketing website with a gated executive-summary request",
+      category: "Aerospace & Space Systems",
+      summary:
+        "Client website for Stratoforge, a company developing an ABEP-powered spaceplane. Shown as a website portfolio example — the website is the client work; the spaceplane programme is Stratoforge's own.",
+      highlights: [
+        "Clear enquiry calls to action",
+        "Email-gated executive summary request form",
+        "Modern single-page marketing website",
+      ],
+      image: null,
+      previewImage: "/images/websites/stratoforge-preview.png",
+    },
   ],
 
-  // Interactive Simulators & Apps Catalog
+  // Reserved for any future separate-company portfolio examples (ADR-0001).
+  // Stratoforge lives in clients[] above — it is a Client, not a separate company here.
+  separateCompanies: [],
+
+  // Interactive Simulators & Apps Catalog (Labs/internal only — not front-door commercial demos)
   simulators: [
     {
       id: "geohy-litho",
@@ -207,7 +217,7 @@ export const COMPANY_INFO = {
       highlights: [
         "3D WebGL Multi-Reactor Digital Twin Studio (Stellarator, Tokamak, ICF) with Three.js",
         "2D Interactive Sankey Energy Flow Simulator computing net electrical gain (Q_sci)",
-        "Level 1 Edge Quench Protection Kernel in Rust (<50μs breaker actuation into helium dump)",
+        "Level 1 Edge Quench Protection Kernel in Rust (<50µs breaker actuation into helium dump)",
         "Polymorphic Protocol Buffers schema (skhy_telemetry.proto) tracking 18 failure modes",
       ],
       techStack: [
@@ -256,249 +266,116 @@ export const COMPANY_INFO = {
     },
   ],
 
-  // Indicative MYR Pricing Tiers
+  // Fixed MYR price ladder (ADR-0001 Decision 3): no discounts, no tiers, no bundles.
   pricing: {
-    core: [
+    prototype: {
+      id: "prototype",
+      title: "Paid 5-Day Prototype",
+      startingPriceMYR: "1,500",
+      pricePrefix: "fixed",
+      unit: "fixed · 5 days",
+      flyerImage: "/images/flyers/auth-person.jpg",
+      flyerLead: "Web Platform Team • Kuala Lumpur",
+      flyerBadges: ["5-Day", "RM1,500 Credited", "Fixed Scope"],
+      description:
+        "A paid 5-day prototype of your core transactional flow (checkout, subscription, booking or SaaS-lite dashboard). The RM1,500 fee is credited in full toward the Launch Platform Sprint if you proceed.",
+      deliverables: [
+        "Working prototype of one core transactional flow",
+        "Payments path mapped (FPX / DuitNow / Stripe, as applicable)",
+        "Auth + dashboard shell with sample data",
+        "Fixed-scope launch plan and price, in writing",
+      ],
+    },
+    offers: [
       {
-        id: "web-dev",
-        title: "Website & Web Application Development",
-        startingPriceMYR: "3,000",
+        id: "launch-sprint",
+        title: "Launch Platform Sprint",
+        startingPriceMYR: "9,800",
+        pricePrefix: "fixed",
+        unit: "fixed · 3 weeks",
         flyerImage: "/images/flyers/web-dev-person.jpg",
         flyerLead: "Full-Stack Web Engineering Team • Kuala Lumpur",
+        flyerBadges: ["FPX", "DuitNow", "Stripe", "Auth & Roles", "Dashboard"],
         description:
-          "Modern, responsive, high-speed corporate landing page or multi-page portal built with modern React / TanStack frameworks, SEO metadata, and semantic styling.",
+          "One transactional platform launched in three weeks — e-commerce, subscription, booking or SaaS-lite — with payments, authentication and a working dashboard included.",
         deliverables: [
-          "Custom responsive UI/UX architecture",
-          "SSR/SSG speed optimization & accessibility",
-          "Complete Open Graph, Twitter & Schema.org SEO",
-          "Continuous deployment setup",
+          "Storefront, subscription or booking flows",
+          "FPX, DuitNow & Stripe checkout with webhooks",
+          "Secure auth, roles and customer dashboard",
+          "Admin dashboard and launch support",
         ],
       },
       {
-        id: "stripe",
-        title: "Stripe & Payment Gateway Integration",
-        startingPriceMYR: "1,200",
+        id: "mvp",
+        title: "MVP Platform",
+        startingPriceMYR: "24,800",
+        pricePrefix: "from",
+        unit: "from",
         flyerImage: "/images/flyers/stripe-person.jpg",
-        flyerLead: "Fintech & Checkout Integration Specialist",
+        flyerLead: "Payments & Checkout Team • Kuala Lumpur",
+        flyerBadges: ["FPX", "DuitNow", "Stripe", "Subscriptions", "Reporting"],
         description:
-          "Seamless checkout, customer portal, webhooks, and subscription lifecycle integration with Stripe.",
+          "A larger first release: a multi-role platform with richer catalogue, subscription or booking operations, reporting and integrations beyond a single sprint.",
         deliverables: [
-          "Stripe Checkout & Billing Customer Portal",
-          "Webhook event handler & idempotent ledger",
-          "Subscription tier management & invoice delivery",
-          "Sandbox & production test verification",
+          "Everything in the Launch Platform Sprint, extended",
+          "Multi-role accounts and order/subscription management",
+          "Reporting, notifications and third-party integrations",
+          "Staged launch with training and handover",
         ],
       },
       {
-        id: "database",
-        title: "Database Architecture & Integration",
-        startingPriceMYR: "1,800",
+        id: "retainer",
+        title: "Monthly Retainer",
+        startingPriceMYR: "1,500",
+        pricePrefix: "",
+        unit: "per month",
         flyerImage: "/images/flyers/database-person.jpg",
-        flyerLead: "Principal PostgreSQL & Data Architect",
+        flyerLead: "Data & Platform Team • Kuala Lumpur",
+        flyerBadges: ["Monthly", "Fixes & Changes", "Email & WhatsApp"],
         description:
-          "Robust relational database design and connection using PostgreSQL, Supabase, or Drizzle ORM with strict type safety.",
+          "Ongoing changes, fixes and improvements after launch, in a monthly block of engineering time.",
         deliverables: [
-          "Normalized schema design & relational migrations",
-          "Row Level Security (RLS) policies",
-          "Indexing, search queries & connection pooling",
-          "Automated backup configuration",
+          "Product changes and bug fixes each month",
+          "Payments, content and integration updates",
+          "Priority support over email and WhatsApp",
         ],
       },
       {
-        id: "auth",
-        title: "Authentication & Access Control",
-        startingPriceMYR: "1,200",
-        flyerImage: "/images/flyers/auth-person.jpg",
-        flyerLead: "Identity & Web Security Engineer",
-        description:
-          "Secure user registration, passwordless magic links, OAuth providers (Google, GitHub), and session token management.",
-        deliverables: [
-          "Email/Password & OAuth social login",
-          "JWT session verification & cookie storage",
-          "Protected route guards & role-based middleware",
-          "Password reset & profile update flows",
-        ],
-      },
-    ],
-    enterprise: [
-      {
-        id: "ent-platform",
-        title: "Mission-Grade Web & Desktop Platforms",
-        startingPriceMYR: "8,500+",
-        flyerImage: "/images/flyers/ent-platform-person.jpg",
-        flyerLead: "Principal Systems & Web Architect",
-        description:
-          "End-to-end full-stack architectures, high-concurrency portals, or cross-platform desktop applications (Electron/Tauri) with zero-cloud-egress guarantees.",
-        deliverables: [
-          "Multi-role enterprise RBAC & tenant isolation",
-          "Native desktop packaging (Windows, macOS, Linux)",
-          "Real-time WebSocket / SSE telemetry streaming",
-          "Automated E2E test suites & CI/CD quality gates",
-        ],
-      },
-      {
-        id: "ent-payments",
-        title: "Global Multi-Currency & Bilateral Financing Rails",
-        startingPriceMYR: "3,500+",
-        flyerImage: "/images/flyers/ent-payments-person.jpg",
-        flyerLead: "Institutional Fintech Lead • Menara Bangkok Bank, KL",
-        description:
-          "Complex payment routing, multi-currency settlement, automated escrow workflows, and compliance reporting.",
-        deliverables: [
-          "Multi-provider failover (Stripe + regional gateways)",
-          "Bilateral invoicing, VAT/SST reconciliation",
-          "Custom billing quotas, metering & usage calculation",
-          "Audit logs & tamper-evident transaction ledger",
-        ],
-      },
-      {
-        id: "ent-data",
-        title: "High-Scale Database Clustering & Vector Stores",
-        startingPriceMYR: "4,500+",
-        flyerImage: "/images/flyers/ent-data-person.jpg",
-        flyerLead: "Distributed Database & Vector Engineering Lead",
-        description:
-          "Distributed database architecture, read-replicas, pgvector semantic search embeddings, and high-throughput cache layers.",
-        deliverables: [
-          "High-availability clustering & automated failover",
-          "Vector embedding pipelines for enterprise RAG",
-          "Redis caching & rate-limiting microservices",
-          "Zero-downtime database schema migration strategy",
-        ],
-      },
-      {
-        id: "ent-security",
-        title: "Enterprise SSO & Post-Quantum Security Hardening",
-        startingPriceMYR: "3,000+",
+        id: "audit",
+        title: "Platform & Payments Audit",
+        startingPriceMYR: "2,800",
+        pricePrefix: "",
+        unit: "add-on",
         flyerImage: "/images/flyers/ent-security-person.jpg",
-        flyerLead: "Enterprise Security & Post-Quantum Director",
+        flyerLead: "Platform Security Review Team • Kuala Lumpur",
+        flyerBadges: ["FPX / DuitNow / Stripe", "Security Review", "Performance"],
         description:
-          "SAML 2.0 / OIDC enterprise Single Sign-On, Multi-Factor Authentication (TOTP/WebAuthn), and quantum-ready TLS configurations.",
+          "A fixed-price audit of your existing platform: checkout and payments reliability, auth/session security, performance and conversion blockers — with a prioritised fix list.",
         deliverables: [
-          "Okta / Azure AD / Google Workspace SAML/SSO",
-          "WebAuthn / FIDO2 hardware key authentication",
-          "Post-quantum hybrid cipher readiness (Kyber / ML-KEM)",
-          "Strict CSP, HSTS & CORS security header hardening",
-        ],
-      },
-      {
-        id: "ent-lms",
-        title: "Full-Scale Interactive Simulation LMS",
-        startingPriceMYR: "5,000+",
-        flyerImage: "/images/flyers/ent-lms-person.jpg",
-        flyerLead: "Interactive Simulation & Training Lead",
-        description:
-          "Comprehensive corporate training portals featuring real-time simulators, certification exams, and SCORM/xAPI compliant analytics.",
-        deliverables: [
-          "Custom interactive physics or software simulators",
-          "Timed assessments, proctoring & certificate generation",
-          "Manager dashboards & learner analytics reporting",
-          "White-label institutional branding",
+          "Checkout and FPX/DuitNow/Stripe reliability review",
+          "Auth, roles and data-access security review",
+          "Speed and mobile usability review",
+          "Prioritised remediation plan with fixed quotes",
         ],
       },
     ],
-    enterpriseAddons: [
-      {
-        title: "Custom Sovereign AI Chatbots & Agents",
-        description:
-          "Self-hosted LLMs, domain-specific retrieval-augmented generation (RAG), and private tool execution.",
-      },
-      {
-        title: "Dynamic Application Security Testing (DAST)",
-        description:
-          "Automated vulnerability scanning, sensitive endpoint probing, and OWASP Top 10 remediation audit.",
-      },
-      {
-        title: "Zero-Cloud-Egress / On-Premise GPU Deployments",
-        description:
-          "Air-gapped deployment configurations for high-security defense or proprietary banking workstations.",
-      },
-      {
-        title: "Dedicated Mission Engineering SLA",
-        description:
-          "Priority 24/7 technical advisory, rapid incident response, and active architectural reviews.",
-      },
-    ],
-
-    // Christmas & Year-End Bundle Offers (25% Total Discount) — 3-Tier Staircase Model
-    christmasOffer: {
-      title: "Christmas & Year-End Institutional Bundle Offer",
-      badge: "25% Off Total • Christmas Offer",
-      discountPercentage: 25,
-      validNotice: "Valid for Q4 / Year-End Engagements Initiated by Dec 31",
-      bundles: [
-        {
-          id: "tier-1-bundle",
-          tierNumber: "Tier 1",
-          title: "Tier 1: Core Growth Foundation",
-          tierBadge: "Tier 1 Baseline",
-          unbundledTotalMYR: "7,200",
-          discountedPriceMYR: "5,400",
-          savingsMYR: "1,800",
-          summary: "Essential digital presence, transaction processing & secure user foundation.",
-          description:
-            "Complete digital presence and transaction stack: responsive custom web app, Stripe customer portal and billing, normalized database architecture, and OAuth/JWT access control.",
-          includesPredecessor: null,
-          includedServices: [
-            "Website & Web Application Development (RM 3,000)",
-            "Stripe & Payment Gateway Integration (RM 1,200)",
-            "Database Architecture & Integration (RM 1,800)",
-            "Authentication & Access Control (RM 1,200)",
-          ],
-          highlight: "Ideal for Startups & Fast-Scaling Tech Ventures",
-        },
-        {
-          id: "tier-2-bundle",
-          tierNumber: "Tier 2",
-          title: "Tier 2: Advanced Infrastructure & Scale",
-          tierBadge: "Tier 2 • Tier 1 + Advanced Features",
-          unbundledTotalMYR: "24,500+",
-          discountedPriceMYR: "18,375+",
-          savingsMYR: "6,125+",
-          summary: "Everything in Tier 1 PLUS 5 advanced mission-grade infrastructure systems.",
-          description:
-            "Builds directly on Tier 1 to deliver institutional sovereign architecture: cross-platform desktop platforms, multi-currency bilateral financing rails, high-scale distributed pgvector clustering, enterprise SAML SSO + Kyber post-quantum cryptography, and interactive simulation training LMS.",
-          includesPredecessor:
-            "Includes Everything in Tier 1 (Web, Payments, Database, Auth)",
-          extraFeaturesTitle: "What's Added in Tier 2 (Advanced Infrastructure):",
-          includedServices: [
-            "Mission-Grade Web & Desktop Platforms (RM 8,500+)",
-            "Global Multi-Currency & Bilateral Financing Rails (RM 3,500+)",
-            "High-Scale Database Clustering & Vector Stores (RM 4,500+)",
-            "Enterprise SSO & Post-Quantum Security Hardening (RM 3,000+)",
-            "Full-Scale Interactive Simulation LMS (RM 5,000+)",
-          ],
-          highlight: "Engineered for Scaling Platforms & Sovereign Systems",
-        },
-        {
-          id: "tier-3-bundle",
-          tierNumber: "Tier 3",
-          title: "Tier 3: Sovereign Enterprise Master Suite",
-          tierBadge: "Tier 3 • All Tier 2 + Enterprise Add-Ons",
-          unbundledTotalMYR: "33,700+",
-          discountedPriceMYR: "25,275+",
-          savingsMYR: "8,425+",
-          summary:
-            "All Tier 1 & Tier 2 systems PLUS all 4 specialized sovereign add-on capabilities.",
-          description:
-            "The complete sovereign enterprise stack: combines all Tier 1 Core and Tier 2 Enterprise systems with air-gapped custom sovereign AI RAG chatbots, continuous DAST vulnerability auditing, zero-cloud-egress GPU hardware configuration, and 24/7 dedicated mission engineering SLA.",
-          includesPredecessor: "Includes All Tier 1 Foundation + All Tier 2 Advanced Systems",
-          extraFeaturesTitle: "What's Added in Tier 3 (Specialized Enterprise Add-Ons):",
-          includedServices: [
-            "Custom Sovereign AI Chatbots & Private Domain RAG",
-            "Dynamic Application Security Testing (DAST) Vulnerability Auditing",
-            "Zero-Cloud-Egress / On-Premise Air-Gapped GPU Deployments",
-            "Dedicated 24/7 Mission Engineering SLA & Priority Architecture Advisory",
-          ],
-          highlight: "Ultimate Sovereign Stack (Save RM 8,425+ on All-Inclusive Scope)",
-        },
-      ],
+    terms: {
+      upfront: "50% upfront",
+      note: "Every engagement starts with 50% upfront. The RM1,500 prototype fee is credited toward the Launch Platform Sprint.",
     },
   },
 
-  // Open Source Governance & Notice
+  // Open Source Governance & Notice (commercial site: Labs/legal-pending wording, ADR-0001)
   openSource: {
     enterpriseNotice:
-      "Proprietary defense intelligence, Vidur execution middleware, and institutional financial engines are distributed exclusively under enterprise licensing or signed mutual non-disclosure agreements (NDA).",
+      "Some sibling-company and Labs technologies are proprietary and are shared only under signed mutual NDAs, pending legal review. This commercial site offers web development for transactional platforms and agency overflow only — it does not offer defence, sovereign-finance or deep-tech systems.",
   },
 };
+
+/** Websites labelled `portfolio-example` (clients + any separate companies), SSOT-filtered once. */
+export function getPortfolioExamples() {
+  return [
+    ...COMPANY_INFO.clients.filter((c) => c.display === "portfolio-example"),
+    ...COMPANY_INFO.separateCompanies.filter((c) => c.display === "portfolio-example"),
+  ];
+}

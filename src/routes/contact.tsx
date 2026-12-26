@@ -26,13 +26,13 @@ export const Route = createFileRoute("/contact")({
       {
         name: "description",
         content:
-          "Official contact details, corporate registration, and office coordinates for SKAND Technologies (SKAND TECHNOLOGIES SDN BHD, Kuala Lumpur & SKAND DEV TECHNOLOGIES OPC PVT LTD, Pune).",
+          "Official contact details, corporate registration, and office coordinates for SKAND Technologies (SKAND TECHNOLOGIES SDN BHD, Kuala Lumpur).",
       },
       { property: "og:title", content: "Contact & Corporate Directory — SKAND Technologies" },
       {
         property: "og:description",
         content:
-          "Direct communication channels and registered office locations in Kuala Lumpur, Malaysia and Pune, India.",
+          "Direct communication channels and registered office location in Kuala Lumpur, Malaysia.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://skand.systems/contact" },
@@ -53,7 +53,7 @@ function ContactPage() {
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
   const copyToClipboard = (text: string, key: string) => {
-    navigator.clipboard.writeText(text);
+    navigator.clipboard?.writeText(text).catch(() => undefined);
     setCopiedKey(key);
     setTimeout(() => setCopiedKey(null), 2000);
   };
@@ -78,6 +78,15 @@ function ContactPage() {
             Direct communication channels, verified company registration credentials, and physical
             office coordinates for <strong>SKAND Technologies</strong>.
           </p>
+          <div className="rounded-xl border border-border bg-secondary/30 p-4 text-xs sm:text-sm text-muted-foreground space-y-1">
+            <p className="font-semibold text-foreground">Start with a paid prototype</p>
+            <p>
+              RM1,500 for a 5-day prototype of your core flow — credited toward the RM9,800 Launch
+              Platform Sprint. Every engagement starts with {COMPANY_INFO.pricing.terms.upfront}.
+              For MY/SEA businesses needing e-commerce, subscription, booking or SaaS-lite
+              platforms, and MY/SG agencies needing white-label/overflow capacity.
+            </p>
+          </div>
         </div>
 
         {/* ── Direct Channels Grid ── */}
@@ -110,24 +119,6 @@ function ContactPage() {
                     title="Copy primary email"
                   >
                     {copiedKey === "primaryEmail" ? (
-                      <Check className="h-3.5 w-3.5 text-emerald-400" />
-                    ) : (
-                      <Copy className="h-3.5 w-3.5" />
-                    )}
-                  </button>
-                </div>
-                <div className="flex items-center justify-between rounded-md border border-border/80 bg-background/80 p-2.5 text-xs font-mono">
-                  <span className="text-muted-foreground">
-                    {COMPANY_INFO.contact.secondaryEmail}
-                  </span>
-                  <button
-                    onClick={() =>
-                      copyToClipboard(COMPANY_INFO.contact.secondaryEmail, "secondaryEmail")
-                    }
-                    className="text-muted-foreground hover:text-foreground transition-colors p-1"
-                    title="Copy secondary email"
-                  >
-                    {copiedKey === "secondaryEmail" ? (
                       <Check className="h-3.5 w-3.5 text-emerald-400" />
                     ) : (
                       <Copy className="h-3.5 w-3.5" />
@@ -212,23 +203,6 @@ function ContactPage() {
               <div className="pt-2 space-y-2">
                 <div className="flex items-center justify-between rounded-md border border-border/80 bg-background/80 p-2.5 text-xs font-mono">
                   <div>
-                    <span className="text-[10px] text-muted-foreground block">India HQ:</span>
-                    <span className="text-foreground">{COMPANY_INFO.contact.phoneIndia}</span>
-                  </div>
-                  <button
-                    onClick={() => copyToClipboard(COMPANY_INFO.contact.phoneIndia, "phoneIndia")}
-                    className="text-muted-foreground hover:text-foreground transition-colors p-1"
-                    title="Copy phone"
-                  >
-                    {copiedKey === "phoneIndia" ? (
-                      <Check className="h-3.5 w-3.5 text-emerald-400" />
-                    ) : (
-                      <Copy className="h-3.5 w-3.5" />
-                    )}
-                  </button>
-                </div>
-                <div className="flex items-center justify-between rounded-md border border-border/80 bg-background/80 p-2.5 text-xs font-mono">
-                  <div>
                     <span className="text-[10px] text-muted-foreground block">Malaysia Desk:</span>
                     <span className="text-foreground">{COMPANY_INFO.contact.phoneMalaysia}</span>
                   </div>
@@ -248,10 +222,10 @@ function ContactPage() {
             </div>
 
             <a
-              href={`tel:${COMPANY_INFO.contact.phoneIndia}`}
+              href={`tel:${COMPANY_INFO.contact.phoneMalaysia}`}
               className="mt-4 inline-flex items-center justify-center gap-1.5 rounded-md border border-border bg-secondary px-4 py-2 text-xs font-medium text-foreground hover:bg-secondary/80 transition-colors"
             >
-              Call India Hub <Phone className="h-3.5 w-3.5" />
+              Call Malaysia Desk <Phone className="h-3.5 w-3.5" />
             </a>
           </div>
         </div>
@@ -260,14 +234,14 @@ function ContactPage() {
         <section className="space-y-6">
           <div className="border-b border-border/80 pb-4">
             <span className="font-mono text-xs uppercase tracking-[0.25em] text-muted-foreground block mb-1">
-              Legal Entities &amp; Physical Offices
+              Registered Corporate Entity &amp; Office
             </span>
             <h2 className="text-2xl sm:text-3xl font-bold text-foreground">
-              Corporate Registration &amp; Office Coordinates
+              Corporate Registration &amp; Office
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 gap-8">
             {/* ── Malaysia Entity ── */}
             <div className="rounded-2xl border border-border bg-card p-6 sm:p-8 space-y-5">
               <div className="flex items-center justify-between border-b border-border/60 pb-4">
@@ -348,80 +322,6 @@ function ContactPage() {
                 </span>
               </div>
             </div>
-
-            {/* ── India Entity ── */}
-            <div className="rounded-2xl border border-border bg-card p-6 sm:p-8 space-y-5">
-              <div className="flex items-center justify-between border-b border-border/60 pb-4">
-                <div>
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground block">
-                    South Asia &amp; R&amp;D
-                  </span>
-                  <h3 className="text-lg font-bold text-foreground">
-                    Global Headquarters &amp; Defense Hub (India)
-                  </h3>
-                </div>
-                <span className="rounded-sm bg-secondary px-2.5 py-1 text-[11px] font-mono text-emerald-400 flex items-center gap-1">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> Active Entity
-                </span>
-              </div>
-
-              <div className="space-y-3 text-xs sm:text-sm">
-                <div>
-                  <span className="text-[11px] font-mono text-muted-foreground block">
-                    Legal Entity Name
-                  </span>
-                  <strong className="text-foreground text-sm font-semibold">
-                    {COMPANY_INFO.indiaEntity.legalName}
-                  </strong>
-                </div>
-
-                <div>
-                  <span className="text-[11px] font-mono text-muted-foreground block">
-                    Corporate Identification Number (CIN)
-                  </span>
-                  <div className="flex items-center gap-2 mt-0.5">
-                    <span className="font-mono font-medium text-foreground">
-                      {COMPANY_INFO.indiaEntity.cin}
-                    </span>
-                    <button
-                      onClick={() => copyToClipboard(COMPANY_INFO.indiaEntity.cin, "cinIndia")}
-                      className="text-muted-foreground hover:text-foreground transition-colors p-1"
-                      title="Copy CIN"
-                    >
-                      {copiedKey === "cinIndia" ? (
-                        <Check className="h-3.5 w-3.5 text-emerald-400" />
-                      ) : (
-                        <Copy className="h-3.5 w-3.5" />
-                      )}
-                    </button>
-                  </div>
-                </div>
-
-                <div>
-                  <span className="text-[11px] font-mono text-muted-foreground block">
-                    Registered Corporate Office
-                  </span>
-                  <p className="text-muted-foreground leading-relaxed mt-0.5 font-mono text-xs">
-                    {COMPANY_INFO.indiaEntity.registeredOffice}
-                  </p>
-                </div>
-              </div>
-
-              <div className="pt-4 border-t border-border/60 flex flex-wrap items-center justify-between gap-3">
-                <span className="text-xs text-muted-foreground">
-                  Direct Line:{" "}
-                  <a
-                    href={`tel:${COMPANY_INFO.contact.phoneIndia}`}
-                    className="text-foreground font-mono hover:underline"
-                  >
-                    {COMPANY_INFO.contact.phoneIndia}
-                  </a>
-                </span>
-                <span className="text-[11px] font-mono text-muted-foreground">
-                  Secure High-Assurance R&amp;D Lab
-                </span>
-              </div>
-            </div>
           </div>
         </section>
 
@@ -430,24 +330,28 @@ function ContactPage() {
           <div className="space-y-1.5 max-w-2xl">
             <h3 className="text-base font-bold text-foreground flex items-center gap-2">
               <Shield className="h-4 w-4 text-foreground" />
-              Mutual Non-Disclosure &amp; Enterprise Procurement
+              Start a Project — Paid Prototype
             </h3>
             <p className="text-xs text-muted-foreground leading-relaxed">
-              For defense agencies, sovereign institutions, and institutional capital clients
-              requiring mutual NDAs before sharing specifications or RFPs, contact our legal counsel
-              directly at{" "}
-              <a href="mailto:contact@skhy.systems" className="text-foreground hover:underline">
-                contact@skhy.systems
-              </a>
-              .
+              For MY/SEA businesses that need customers to pay online (e-commerce, subscription,
+              booking, SaaS-lite) and MY/SG agencies needing overflow capacity: email us at{" "}
+              <a
+                href={`mailto:${COMPANY_INFO.contact.primaryEmail}?subject=Prototype%20Inquiry%20-%20SKAND%20Technologies`}
+                className="text-foreground hover:underline"
+              >
+                {COMPANY_INFO.contact.primaryEmail}
+              </a>{" "}
+              — RM1,500 for a 5-day prototype credited toward the RM9,800 Launch Platform Sprint,{" "}
+              {COMPANY_INFO.pricing.terms.upfront.toLowerCase()} to begin. Happy to sign a mutual
+              NDA before you share specifications.
             </p>
           </div>
           <a
-            href="mailto:contact@skhy.systems?subject=Mutual%20NDA%20Request%20-%20SKAND%20Technologies"
+            href={`mailto:${COMPANY_INFO.contact.primaryEmail}?subject=Prototype%20Inquiry%20-%20SKAND%20Technologies`}
             className="shrink-0"
           >
             <Button size="sm" variant="default" className="text-xs">
-              Request Mutual NDA
+              Email about a prototype
             </Button>
           </a>
         </section>

@@ -1,0 +1,4289 @@
+{
+  "generated_at": "2026-12-21T15:12:59+00:00",
+  "repo": "C:\\Projects\\skand-portfolio-website",
+  "summary": {
+    "fix_total": 444,
+    "do_not_fix_total": 145,
+    "by_fix_bucket": {
+      "parse_errors": 0,
+      "import_cycles": 1,
+      "oversized_modules": 10,
+      "untested_hotspots": 9,
+      "missing_docstrings": 43,
+      "orphan_candidates": 381
+    },
+    "by_do_not_fix_bucket": {
+      "declared_roots": 4,
+      "ignored_directories": 0,
+      "dynamic_hooks": 141,
+      "healthy_unchanged": 0
+    }
+  },
+  "what_to_fix": {
+    "parse_errors": [],
+    "import_cycles": [
+      {
+        "module": "src/routeTree.gen.ts",
+        "cycle": [
+          "src/routeTree.gen.ts",
+          "src/router.tsx"
+        ],
+        "line_range": "L1-L40",
+        "severity": "Required",
+        "reason": "Circular dependency across 2 modules: src/routeTree.gen.ts -> src/router.tsx",
+        "recommended_action": "Extract shared types/interfaces into a lower-layer module"
+      }
+    ],
+    "oversized_modules": [
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L1-L120",
+        "severity": "Structural",
+        "reason": "15711 lines, 655 symbols (exceeds 600L/30 syms)",
+        "recommended_action": "Decompose into cohesive single-purpose helpers/submodules"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/router-core+[...].mjs",
+        "line_range": "L1-L120",
+        "severity": "Structural",
+        "reason": "3041 lines, 229 symbols (exceeds 600L/30 syms)",
+        "recommended_action": "Decompose into cohesive single-purpose helpers/submodules"
+      },
+      {
+        "module": ".output/server/_libs/h3+rou3+srvx.mjs",
+        "line_range": "L1-L120",
+        "severity": "Structural",
+        "reason": "523 lines, 32 symbols (exceeds 600L/30 syms)",
+        "recommended_action": "Decompose into cohesive single-purpose helpers/submodules"
+      },
+      {
+        "module": ".output/server/_libs/seroval.mjs",
+        "line_range": "L1-L120",
+        "severity": "Structural",
+        "reason": "498 lines, 53 symbols (exceeds 600L/30 syms)",
+        "recommended_action": "Decompose into cohesive single-purpose helpers/submodules"
+      },
+      {
+        "module": ".output/server/_libs/tailwind-merge.mjs",
+        "line_range": "L1-L120",
+        "severity": "Structural",
+        "reason": "3605 lines, 38 symbols (exceeds 600L/30 syms)",
+        "recommended_action": "Decompose into cohesive single-purpose helpers/submodules"
+      },
+      {
+        "module": ".output/server/_libs/tanstack__query-core.mjs",
+        "line_range": "L1-L120",
+        "severity": "Structural",
+        "reason": "3264 lines, 58 symbols (exceeds 600L/30 syms)",
+        "recommended_action": "Decompose into cohesive single-purpose helpers/submodules"
+      },
+      {
+        "module": ".output/server/_ssr/router-BfpdOP7V.mjs",
+        "line_range": "L1-L120",
+        "severity": "Structural",
+        "reason": "873 lines, 5 symbols (exceeds 600L/30 syms)",
+        "recommended_action": "Decompose into cohesive single-purpose helpers/submodules"
+      },
+      {
+        "module": ".output/server/_ssr/server-D8mjWOro.mjs",
+        "line_range": "L1-L120",
+        "severity": "Structural",
+        "reason": "1730 lines, 115 symbols (exceeds 600L/30 syms)",
+        "recommended_action": "Decompose into cohesive single-purpose helpers/submodules"
+      },
+      {
+        "module": ".output/server/index.mjs",
+        "line_range": "L1-L120",
+        "severity": "Structural",
+        "reason": "656 lines, 12 symbols (exceeds 600L/30 syms)",
+        "recommended_action": "Decompose into cohesive single-purpose helpers/submodules"
+      },
+      {
+        "module": "src/components/ui/sidebar.tsx",
+        "line_range": "L1-L120",
+        "severity": "Structural",
+        "reason": "744 lines, 2 symbols (exceeds 600L/30 syms)",
+        "recommended_action": "Decompose into cohesive single-purpose helpers/submodules"
+      }
+    ],
+    "untested_hotspots": [
+      {
+        "module": ".output/server/_libs/@radix-ui/react-compose-refs+[...].mjs",
+        "line_range": "L1-L120",
+        "severity": "Required",
+        "reason": "High fan-in (10 importers) with zero direct test importers",
+        "recommended_action": "Add targeted unit/regression tests covering public interface"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L1-L120",
+        "severity": "Required",
+        "reason": "High fan-in (8 importers) with zero direct test importers",
+        "recommended_action": "Add targeted unit/regression tests covering public interface"
+      },
+      {
+        "module": ".output/server/_libs/lucide-react.mjs",
+        "line_range": "L1-L120",
+        "severity": "Required",
+        "reason": "High fan-in (31 importers) with zero direct test importers",
+        "recommended_action": "Add targeted unit/regression tests covering public interface"
+      },
+      {
+        "module": ".output/server/_libs/react+tanstack__react-query.mjs",
+        "line_range": "L1-L81",
+        "severity": "Required",
+        "reason": "High fan-in (9 importers) with zero direct test importers",
+        "recommended_action": "Add targeted unit/regression tests covering public interface"
+      },
+      {
+        "module": ".output/server/_runtime.mjs",
+        "line_range": "L1-L24",
+        "severity": "Required",
+        "reason": "High fan-in (11 importers) with zero direct test importers",
+        "recommended_action": "Add targeted unit/regression tests covering public interface"
+      },
+      {
+        "module": ".output/server/_ssr/button-B2wejuZy.mjs",
+        "line_range": "L1-L48",
+        "severity": "Required",
+        "reason": "High fan-in (6 importers) with zero direct test importers",
+        "recommended_action": "Add targeted unit/regression tests covering public interface"
+      },
+      {
+        "module": ".output/server/_ssr/company-info-DoNbY6yr.mjs",
+        "line_range": "L1-L120",
+        "severity": "Required",
+        "reason": "High fan-in (5 importers) with zero direct test importers",
+        "recommended_action": "Add targeted unit/regression tests covering public interface"
+      },
+      {
+        "module": "src/components/ui/button.tsx",
+        "line_range": "L1-L49",
+        "severity": "Required",
+        "reason": "High fan-in (12 importers) with zero direct test importers",
+        "recommended_action": "Add targeted unit/regression tests covering public interface"
+      },
+      {
+        "module": "src/lib/utils.ts",
+        "line_range": "L1-L6",
+        "severity": "Required",
+        "reason": "High fan-in (43 importers) with zero direct test importers",
+        "recommended_action": "Add targeted unit/regression tests covering public interface"
+      }
+    ],
+    "missing_docstrings": [
+      {
+        "module": ".output/public/assets/apps-DGXUahnK.js",
+        "line_range": "L1-L30",
+        "severity": "Docs",
+        "missing_module_doc": true,
+        "missing_symbols": [],
+        "reason": "Missing module or public symbol docstring / why-comment",
+        "recommended_action": "Add concise docstrings/why-comments per documentation-and-adrs (or confirm deletion if unused/orphan)"
+      },
+      {
+        "module": ".output/public/assets/circle-check-D1LSutmD.js",
+        "line_range": "L1-L30",
+        "severity": "Docs",
+        "missing_module_doc": true,
+        "missing_symbols": [],
+        "reason": "Missing module or public symbol docstring / why-comment",
+        "recommended_action": "Add concise docstrings/why-comments per documentation-and-adrs (or confirm deletion if unused/orphan)"
+      },
+      {
+        "module": ".output/public/assets/contact-FoFWMWe5.js",
+        "line_range": "L1-L30",
+        "severity": "Docs",
+        "missing_module_doc": true,
+        "missing_symbols": [],
+        "reason": "Missing module or public symbol docstring / why-comment",
+        "recommended_action": "Add concise docstrings/why-comments per documentation-and-adrs (or confirm deletion if unused/orphan)"
+      },
+      {
+        "module": ".output/public/assets/globe-CeRiEDpd.js",
+        "line_range": "L1-L30",
+        "severity": "Docs",
+        "missing_module_doc": true,
+        "missing_symbols": [],
+        "reason": "Missing module or public symbol docstring / why-comment",
+        "recommended_action": "Add concise docstrings/why-comments per documentation-and-adrs (or confirm deletion if unused/orphan)"
+      },
+      {
+        "module": ".output/public/assets/index-B72Mpq9z.js",
+        "line_range": "L1-L30",
+        "severity": "Docs",
+        "missing_module_doc": true,
+        "missing_symbols": [],
+        "reason": "Missing module or public symbol docstring / why-comment",
+        "recommended_action": "Add concise docstrings/why-comments per documentation-and-adrs (or confirm deletion if unused/orphan)"
+      },
+      {
+        "module": ".output/public/assets/lock-B6DZ3HOP.js",
+        "line_range": "L1-L30",
+        "severity": "Docs",
+        "missing_module_doc": true,
+        "missing_symbols": [],
+        "reason": "Missing module or public symbol docstring / why-comment",
+        "recommended_action": "Add concise docstrings/why-comments per documentation-and-adrs (or confirm deletion if unused/orphan)"
+      },
+      {
+        "module": ".output/public/assets/message-square-1S14j5IQ.js",
+        "line_range": "L1-L30",
+        "severity": "Docs",
+        "missing_module_doc": true,
+        "missing_symbols": [],
+        "reason": "Missing module or public symbol docstring / why-comment",
+        "recommended_action": "Add concise docstrings/why-comments per documentation-and-adrs (or confirm deletion if unused/orphan)"
+      },
+      {
+        "module": ".output/public/assets/routes-C9cPbT3Z.js",
+        "line_range": "L1-L30",
+        "severity": "Docs",
+        "missing_module_doc": true,
+        "missing_symbols": [],
+        "reason": "Missing module or public symbol docstring / why-comment",
+        "recommended_action": "Add concise docstrings/why-comments per documentation-and-adrs (or confirm deletion if unused/orphan)"
+      },
+      {
+        "module": ".output/public/assets/services-Cgf5YmL2.js",
+        "line_range": "L1-L30",
+        "severity": "Docs",
+        "missing_module_doc": true,
+        "missing_symbols": [],
+        "reason": "Missing module or public symbol docstring / why-comment",
+        "recommended_action": "Add concise docstrings/why-comments per documentation-and-adrs (or confirm deletion if unused/orphan)"
+      },
+      {
+        "module": ".output/public/assets/shield-D2H_w72j.js",
+        "line_range": "L1-L30",
+        "severity": "Docs",
+        "missing_module_doc": true,
+        "missing_symbols": [],
+        "reason": "Missing module or public symbol docstring / why-comment",
+        "recommended_action": "Add concise docstrings/why-comments per documentation-and-adrs (or confirm deletion if unused/orphan)"
+      },
+      {
+        "module": ".output/public/assets/work-CBGxPv3P.js",
+        "line_range": "L1-L30",
+        "severity": "Docs",
+        "missing_module_doc": true,
+        "missing_symbols": [],
+        "reason": "Missing module or public symbol docstring / why-comment",
+        "recommended_action": "Add concise docstrings/why-comments per documentation-and-adrs (or confirm deletion if unused/orphan)"
+      },
+      {
+        "module": ".output/server/_chunks/ssr-renderer.mjs",
+        "line_range": "L1-L30",
+        "severity": "Docs",
+        "missing_module_doc": true,
+        "missing_symbols": [],
+        "reason": "Missing module or public symbol docstring / why-comment",
+        "recommended_action": "Add concise docstrings/why-comments per documentation-and-adrs (or confirm deletion if unused/orphan)"
+      },
+      {
+        "module": ".output/server/_libs/@radix-ui/react-compose-refs+[...].mjs",
+        "line_range": "L28-L32",
+        "severity": "Docs",
+        "missing_module_doc": true,
+        "missing_symbols": [
+          "getIteratorFn",
+          "Component",
+          "ComponentDummy",
+          "PureComponent",
+          "noop",
+          "ReactElement",
+          "cloneAndReplaceKey",
+          "isValidElement",
+          "escape",
+          "getElementKey"
+        ],
+        "reason": "Missing module or public symbol docstring / why-comment",
+        "recommended_action": "Add concise docstrings/why-comments per documentation-and-adrs (or confirm deletion if unused/orphan)"
+      },
+      {
+        "module": ".output/server/_libs/@radix-ui/react-slot+[...].mjs",
+        "line_range": "L10-L12",
+        "severity": "Docs",
+        "missing_module_doc": true,
+        "missing_symbols": [
+          "isFunction",
+          "isPromiseLike",
+          "isLazyComponent",
+          "useUnwrappedLazy",
+          "mergeProps",
+          "getElementRef",
+          "isSlottable",
+          "concatAriaDescribedby"
+        ],
+        "reason": "Missing module or public symbol docstring / why-comment",
+        "recommended_action": "Add concise docstrings/why-comments per documentation-and-adrs (or confirm deletion if unused/orphan)"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L73-L76",
+        "severity": "Docs",
+        "missing_module_doc": true,
+        "missing_symbols": [
+          "hasKeys",
+          "replaceEqualDeep",
+          "isPlainObject",
+          "isPromise",
+          "sanitizePathSegment",
+          "decodeSegment",
+          "decodePath",
+          "arraysEqual",
+          "encodeParam",
+          "getParamNames"
+        ],
+        "reason": "Missing module or public symbol docstring / why-comment",
+        "recommended_action": "Add concise docstrings/why-comments per documentation-and-adrs (or confirm deletion if unused/orphan)"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/router-core+[...].mjs",
+        "line_range": "L21-L24",
+        "severity": "Docs",
+        "missing_module_doc": true,
+        "missing_symbols": [
+          "encodeArrayBuffer",
+          "decodeArrayBuffer",
+          "getTypedArrayConstructor",
+          "getTypedArrayName",
+          "getAccessor",
+          "getViewGetters",
+          "readArrayBufferView",
+          "createConstantNode",
+          "getErrorConstructor",
+          "getErrorOptions"
+        ],
+        "reason": "Missing module or public symbol docstring / why-comment",
+        "recommended_action": "Add concise docstrings/why-comments per documentation-and-adrs (or confirm deletion if unused/orphan)"
+      },
+      {
+        "module": ".output/server/_libs/class-variance-authority+clsx.mjs",
+        "line_range": "L11-L14",
+        "severity": "Docs",
+        "missing_module_doc": false,
+        "missing_symbols": [
+          "clsx"
+        ],
+        "reason": "Missing module or public symbol docstring / why-comment",
+        "recommended_action": "Add concise docstrings/why-comments per documentation-and-adrs (or confirm deletion if unused/orphan)"
+      },
+      {
+        "module": ".output/server/_libs/h3+rou3+srvx.mjs",
+        "line_range": "L15-L17",
+        "severity": "Docs",
+        "missing_module_doc": false,
+        "missing_symbols": [
+          "isNonCanonicalPathname",
+          "canonicalPathname",
+          "decodePathname",
+          "sanitizeStatusMessage",
+          "sanitizeStatusCode",
+          "isJSONSerializable",
+          "mergeStagedHeaders",
+          "toResponse",
+          "logError",
+          "observeDispose"
+        ],
+        "reason": "Missing module or public symbol docstring / why-comment",
+        "recommended_action": "Add concise docstrings/why-comments per documentation-and-adrs (or confirm deletion if unused/orphan)"
+      },
+      {
+        "module": ".output/server/_libs/h3-v2+rou3+srvx.mjs",
+        "line_range": "L73-L75",
+        "severity": "Docs",
+        "missing_module_doc": false,
+        "missing_symbols": [
+          "sanitizeStatusMessage",
+          "sanitizeStatusCode",
+          "isJSONSerializable",
+          "toResponse",
+          "prepareResponse",
+          "prepareResponseBody",
+          "nullBody",
+          "errorResponse"
+        ],
+        "reason": "Missing module or public symbol docstring / why-comment",
+        "recommended_action": "Add concise docstrings/why-comments per documentation-and-adrs (or confirm deletion if unused/orphan)"
+      },
+      {
+        "module": ".output/server/_libs/lucide-react.mjs",
+        "line_range": "L1-L30",
+        "severity": "Docs",
+        "missing_module_doc": true,
+        "missing_symbols": [],
+        "reason": "Missing module or public symbol docstring / why-comment",
+        "recommended_action": "Add concise docstrings/why-comments per documentation-and-adrs (or confirm deletion if unused/orphan)"
+      },
+      {
+        "module": ".output/server/_libs/react+tanstack__react-query.mjs",
+        "line_range": "L16-L32",
+        "severity": "Docs",
+        "missing_module_doc": true,
+        "missing_symbols": [
+          "jsxProd"
+        ],
+        "reason": "Missing module or public symbol docstring / why-comment",
+        "recommended_action": "Add concise docstrings/why-comments per documentation-and-adrs (or confirm deletion if unused/orphan)"
+      },
+      {
+        "module": ".output/server/_libs/seroval.mjs",
+        "line_range": "L16-L24",
+        "severity": "Docs",
+        "missing_module_doc": true,
+        "missing_symbols": [
+          "isValidSymbol",
+          "isThenable",
+          "isNativePromise",
+          "isForeignThenable",
+          "isThenMethod",
+          "applyObjectFlag",
+          "createBaseDeserializerContext",
+          "compareNumbers",
+          "createVanillaDeserializerContext",
+          "guardIndexedValue"
+        ],
+        "reason": "Missing module or public symbol docstring / why-comment",
+        "recommended_action": "Add concise docstrings/why-comments per documentation-and-adrs (or confirm deletion if unused/orphan)"
+      },
+      {
+        "module": ".output/server/_libs/tailwind-merge.mjs",
+        "line_range": "L26-L30",
+        "severity": "Docs",
+        "missing_module_doc": false,
+        "missing_symbols": [
+          "getClassGroupId",
+          "getConflictingClassGroupIds",
+          "update",
+          "initTailwindMerge",
+          "tailwindMerge",
+          "themeGetter",
+          "scalePosition",
+          "scalePositionWithArbitrary",
+          "scaleOverflow",
+          "scaleOverscroll"
+        ],
+        "reason": "Missing module or public symbol docstring / why-comment",
+        "recommended_action": "Add concise docstrings/why-comments per documentation-and-adrs (or confirm deletion if unused/orphan)"
+      },
+      {
+        "module": ".output/server/_libs/tanstack__history.mjs",
+        "line_range": "L15-L18",
+        "severity": "Docs",
+        "missing_module_doc": false,
+        "missing_symbols": [
+          "normalizeProtocolRelative",
+          "normalizeHref",
+          "createHistory",
+          "notify",
+          "handleIndexChange",
+          "tryNavigation",
+          "assignKeyAndIndex",
+          "createHref",
+          "getLocation",
+          "flush"
+        ],
+        "reason": "Missing module or public symbol docstring / why-comment",
+        "recommended_action": "Add concise docstrings/why-comments per documentation-and-adrs (or confirm deletion if unused/orphan)"
+      },
+      {
+        "module": ".output/server/_libs/tanstack__query-core.mjs",
+        "line_range": "L68-L72",
+        "severity": "Docs",
+        "missing_module_doc": false,
+        "missing_symbols": [
+          "listener",
+          "noop",
+          "partialMatchKey",
+          "replaceEqualDeep",
+          "fetchFn",
+          "addSignalProperty",
+          "fetchPage",
+          "createQueryFnContext",
+          "schedule",
+          "flush"
+        ],
+        "reason": "Missing module or public symbol docstring / why-comment",
+        "recommended_action": "Add concise docstrings/why-comments per documentation-and-adrs (or confirm deletion if unused/orphan)"
+      },
+      {
+        "module": ".output/server/_ssr/apps-CbhtVOVD.mjs",
+        "line_range": "L17-L235",
+        "severity": "Docs",
+        "missing_module_doc": true,
+        "missing_symbols": [
+          "AppsPage"
+        ],
+        "reason": "Missing module or public symbol docstring / why-comment",
+        "recommended_action": "Add concise docstrings/why-comments per documentation-and-adrs (or confirm deletion if unused/orphan)"
+      },
+      {
+        "module": ".output/server/_ssr/button-B2wejuZy.mjs",
+        "line_range": "L10-L12",
+        "severity": "Docs",
+        "missing_module_doc": true,
+        "missing_symbols": [
+          "cn"
+        ],
+        "reason": "Missing module or public symbol docstring / why-comment",
+        "recommended_action": "Add concise docstrings/why-comments per documentation-and-adrs (or confirm deletion if unused/orphan)"
+      },
+      {
+        "module": ".output/server/_ssr/contact-D9dayVto.mjs",
+        "line_range": "L10-L416",
+        "severity": "Docs",
+        "missing_module_doc": true,
+        "missing_symbols": [
+          "ContactPage",
+          "copyToClipboard"
+        ],
+        "reason": "Missing module or public symbol docstring / why-comment",
+        "recommended_action": "Add concise docstrings/why-comments per documentation-and-adrs (or confirm deletion if unused/orphan)"
+      },
+      {
+        "module": ".output/server/_ssr/createCsrfMiddleware-B2To0gPJ.mjs",
+        "line_range": "L7-L12",
+        "severity": "Docs",
+        "missing_module_doc": false,
+        "missing_symbols": [
+          "setValidator",
+          "isCsrfRequestAllowed",
+          "getCsrfRequestValidationResult",
+          "matchValue",
+          "getOriginFromUrl",
+          "isRefererSameOrigin",
+          "getFailureResponse"
+        ],
+        "reason": "Missing module or public symbol docstring / why-comment",
+        "recommended_action": "Add concise docstrings/why-comments per documentation-and-adrs (or confirm deletion if unused/orphan)"
+      },
+      {
+        "module": ".output/server/_ssr/router-BfpdOP7V.mjs",
+        "line_range": "L116-L149",
+        "severity": "Docs",
+        "missing_module_doc": true,
+        "missing_symbols": [
+          "NotFoundComponent",
+          "ErrorComponent",
+          "RootShell",
+          "RootComponent"
+        ],
+        "reason": "Missing module or public symbol docstring / why-comment",
+        "recommended_action": "Add concise docstrings/why-comments per documentation-and-adrs (or confirm deletion if unused/orphan)"
+      },
+      {
+        "module": ".output/server/_ssr/routes-BLKluYzM.mjs",
+        "line_range": "L8-L341",
+        "severity": "Docs",
+        "missing_module_doc": true,
+        "missing_symbols": [
+          "IndexPage"
+        ],
+        "reason": "Missing module or public symbol docstring / why-comment",
+        "recommended_action": "Add concise docstrings/why-comments per documentation-and-adrs (or confirm deletion if unused/orphan)"
+      },
+      {
+        "module": ".output/server/_ssr/server-D8mjWOro.mjs",
+        "line_range": "L14-L16",
+        "severity": "Docs",
+        "missing_module_doc": true,
+        "missing_symbols": [
+          "StartServer",
+          "isPromiseLike",
+          "getSetCookieValues",
+          "mergeEventResponseHeaders",
+          "finalizeResponse",
+          "finalizeMaybeResponse",
+          "ensureResponse",
+          "handleResponseError",
+          "requestHandler",
+          "getH3Event"
+        ],
+        "reason": "Missing module or public symbol docstring / why-comment",
+        "recommended_action": "Add concise docstrings/why-comments per documentation-and-adrs (or confirm deletion if unused/orphan)"
+      },
+      {
+        "module": ".output/server/_ssr/services-BmTLwaYY.mjs",
+        "line_range": "L144-L444",
+        "severity": "Docs",
+        "missing_module_doc": true,
+        "missing_symbols": [
+          "ServicesPage"
+        ],
+        "reason": "Missing module or public symbol docstring / why-comment",
+        "recommended_action": "Add concise docstrings/why-comments per documentation-and-adrs (or confirm deletion if unused/orphan)"
+      },
+      {
+        "module": ".output/server/_ssr/ssr.mjs",
+        "line_range": "L4-L9",
+        "severity": "Docs",
+        "missing_module_doc": false,
+        "missing_symbols": [
+          "record",
+          "describeError",
+          "describeStatus",
+          "safeStringify",
+          "isErrorLike",
+          "consumeLastCapturedError",
+          "renderErrorPage",
+          "getServerEntry",
+          "normalizeCatastrophicSsrResponse",
+          "isH3SwallowedErrorBody"
+        ],
+        "reason": "Missing module or public symbol docstring / why-comment",
+        "recommended_action": "Add concise docstrings/why-comments per documentation-and-adrs (or confirm deletion if unused/orphan)"
+      },
+      {
+        "module": ".output/server/_ssr/start-DiXqMXUp.mjs",
+        "line_range": "L1-L30",
+        "severity": "Docs",
+        "missing_module_doc": true,
+        "missing_symbols": [],
+        "reason": "Missing module or public symbol docstring / why-comment",
+        "recommended_action": "Add concise docstrings/why-comments per documentation-and-adrs (or confirm deletion if unused/orphan)"
+      },
+      {
+        "module": ".output/server/_ssr/work-C9GkMep4.mjs",
+        "line_range": "L8-L8",
+        "severity": "Docs",
+        "missing_module_doc": true,
+        "missing_symbols": [
+          "PortfolioCard",
+          "WorkPage"
+        ],
+        "reason": "Missing module or public symbol docstring / why-comment",
+        "recommended_action": "Add concise docstrings/why-comments per documentation-and-adrs (or confirm deletion if unused/orphan)"
+      },
+      {
+        "module": ".output/server/index.mjs",
+        "line_range": "L387-L391",
+        "severity": "Docs",
+        "missing_module_doc": true,
+        "missing_symbols": [
+          "isPublicAssetURL",
+          "defaultHandler",
+          "error_handler_default",
+          "captureError",
+          "createH3App",
+          "useNitroApp",
+          "useNitroHooks",
+          "getRouteRules",
+          "augmentReq"
+        ],
+        "reason": "Missing module or public symbol docstring / why-comment",
+        "recommended_action": "Add concise docstrings/why-comments per documentation-and-adrs (or confirm deletion if unused/orphan)"
+      },
+      {
+        "module": "src/routes/__root.tsx",
+        "line_range": "L32-L56",
+        "severity": "Docs",
+        "missing_module_doc": true,
+        "missing_symbols": [
+          "NotFoundComponent",
+          "ErrorComponent",
+          "RootShell",
+          "RootComponent"
+        ],
+        "reason": "Missing module or public symbol docstring / why-comment",
+        "recommended_action": "Add concise docstrings/why-comments per documentation-and-adrs (or confirm deletion if unused/orphan)"
+      },
+      {
+        "module": "src/routes/apps.tsx",
+        "line_range": "L48-L246",
+        "severity": "Docs",
+        "missing_module_doc": true,
+        "missing_symbols": [
+          "AppsPage"
+        ],
+        "reason": "Missing module or public symbol docstring / why-comment",
+        "recommended_action": "Add concise docstrings/why-comments per documentation-and-adrs (or confirm deletion if unused/orphan)"
+      },
+      {
+        "module": "src/routes/contact.tsx",
+        "line_range": "L51-L452",
+        "severity": "Docs",
+        "missing_module_doc": true,
+        "missing_symbols": [
+          "ContactPage",
+          "copyToClipboard"
+        ],
+        "reason": "Missing module or public symbol docstring / why-comment",
+        "recommended_action": "Add concise docstrings/why-comments per documentation-and-adrs (or confirm deletion if unused/orphan)"
+      },
+      {
+        "module": "src/routes/index.tsx",
+        "line_range": "L45-L314",
+        "severity": "Docs",
+        "missing_module_doc": true,
+        "missing_symbols": [
+          "IndexPage"
+        ],
+        "reason": "Missing module or public symbol docstring / why-comment",
+        "recommended_action": "Add concise docstrings/why-comments per documentation-and-adrs (or confirm deletion if unused/orphan)"
+      },
+      {
+        "module": "src/routes/services.tsx",
+        "line_range": "L45-L303",
+        "severity": "Docs",
+        "missing_module_doc": true,
+        "missing_symbols": [
+          "ServicesPage"
+        ],
+        "reason": "Missing module or public symbol docstring / why-comment",
+        "recommended_action": "Add concise docstrings/why-comments per documentation-and-adrs (or confirm deletion if unused/orphan)"
+      },
+      {
+        "module": "src/routes/work.tsx",
+        "line_range": "L47-L48",
+        "severity": "Docs",
+        "missing_module_doc": true,
+        "missing_symbols": [
+          "PortfolioCard",
+          "WorkPage"
+        ],
+        "reason": "Missing module or public symbol docstring / why-comment",
+        "recommended_action": "Add concise docstrings/why-comments per documentation-and-adrs (or confirm deletion if unused/orphan)"
+      }
+    ],
+    "orphan_candidates": [
+      {
+        "module": ".output/public/assets/apps-DGXUahnK.js",
+        "line_range": "L1-L1",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced non-root module (0 incoming imports)",
+        "recommended_action": "Confirm with user: delete dead module OR add to .arch-graph-ignore.json roots"
+      },
+      {
+        "module": ".output/public/assets/circle-check-D1LSutmD.js",
+        "line_range": "L1-L1",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced non-root module (0 incoming imports)",
+        "recommended_action": "Confirm with user: delete dead module OR add to .arch-graph-ignore.json roots"
+      },
+      {
+        "module": ".output/public/assets/contact-FoFWMWe5.js",
+        "line_range": "L1-L1",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced non-root module (0 incoming imports)",
+        "recommended_action": "Confirm with user: delete dead module OR add to .arch-graph-ignore.json roots"
+      },
+      {
+        "module": ".output/public/assets/globe-CeRiEDpd.js",
+        "line_range": "L1-L1",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced non-root module (0 incoming imports)",
+        "recommended_action": "Confirm with user: delete dead module OR add to .arch-graph-ignore.json roots"
+      },
+      {
+        "module": ".output/public/assets/index-B72Mpq9z.js",
+        "line_range": "L1-L12",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced non-root module (0 incoming imports)",
+        "recommended_action": "Confirm with user: delete dead module OR add to .arch-graph-ignore.json roots"
+      },
+      {
+        "module": ".output/public/assets/lock-B6DZ3HOP.js",
+        "line_range": "L1-L1",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced non-root module (0 incoming imports)",
+        "recommended_action": "Confirm with user: delete dead module OR add to .arch-graph-ignore.json roots"
+      },
+      {
+        "module": ".output/public/assets/message-square-1S14j5IQ.js",
+        "line_range": "L1-L1",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced non-root module (0 incoming imports)",
+        "recommended_action": "Confirm with user: delete dead module OR add to .arch-graph-ignore.json roots"
+      },
+      {
+        "module": ".output/public/assets/routes-C9cPbT3Z.js",
+        "line_range": "L1-L1",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced non-root module (0 incoming imports)",
+        "recommended_action": "Confirm with user: delete dead module OR add to .arch-graph-ignore.json roots"
+      },
+      {
+        "module": ".output/public/assets/services-Cgf5YmL2.js",
+        "line_range": "L1-L1",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced non-root module (0 incoming imports)",
+        "recommended_action": "Confirm with user: delete dead module OR add to .arch-graph-ignore.json roots"
+      },
+      {
+        "module": ".output/public/assets/shield-D2H_w72j.js",
+        "line_range": "L1-L1",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced non-root module (0 incoming imports)",
+        "recommended_action": "Confirm with user: delete dead module OR add to .arch-graph-ignore.json roots"
+      },
+      {
+        "module": ".output/public/assets/work-CBGxPv3P.js",
+        "line_range": "L1-L1",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced non-root module (0 incoming imports)",
+        "recommended_action": "Confirm with user: delete dead module OR add to .arch-graph-ignore.json roots"
+      },
+      {
+        "module": ".output/server/_chunks/ssr-renderer.mjs",
+        "line_range": "L1-L15",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced non-root module (0 incoming imports)",
+        "recommended_action": "Confirm with user: delete dead module OR add to .arch-graph-ignore.json roots"
+      },
+      {
+        "module": ".output/server/_ssr/apps-CbhtVOVD.mjs",
+        "line_range": "L1-L60",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced non-root module (0 incoming imports)",
+        "recommended_action": "Confirm with user: delete dead module OR add to .arch-graph-ignore.json roots"
+      },
+      {
+        "module": ".output/server/_ssr/empty-plugin-adapters-D9UWiqvJ.mjs",
+        "line_range": "L1-L5",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced non-root module (0 incoming imports)",
+        "recommended_action": "Confirm with user: delete dead module OR add to .arch-graph-ignore.json roots"
+      },
+      {
+        "module": ".output/server/_ssr/router-BfpdOP7V.mjs",
+        "line_range": "L1-L60",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced non-root module (0 incoming imports)",
+        "recommended_action": "Confirm with user: delete dead module OR add to .arch-graph-ignore.json roots"
+      },
+      {
+        "module": ".output/server/_ssr/routes-BLKluYzM.mjs",
+        "line_range": "L1-L60",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced non-root module (0 incoming imports)",
+        "recommended_action": "Confirm with user: delete dead module OR add to .arch-graph-ignore.json roots"
+      },
+      {
+        "module": ".output/server/_ssr/services-BmTLwaYY.mjs",
+        "line_range": "L1-L60",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced non-root module (0 incoming imports)",
+        "recommended_action": "Confirm with user: delete dead module OR add to .arch-graph-ignore.json roots"
+      },
+      {
+        "module": ".output/server/_ssr/start-DiXqMXUp.mjs",
+        "line_range": "L1-L45",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced non-root module (0 incoming imports)",
+        "recommended_action": "Confirm with user: delete dead module OR add to .arch-graph-ignore.json roots"
+      },
+      {
+        "module": ".output/server/_ssr/work-C9GkMep4.mjs",
+        "line_range": "L1-L60",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced non-root module (0 incoming imports)",
+        "recommended_action": "Confirm with user: delete dead module OR add to .arch-graph-ignore.json roots"
+      },
+      {
+        "module": ".output/server/_tanstack-start-manifest_v-CUtN_4MQ.mjs",
+        "line_range": "L1-L60",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced non-root module (0 incoming imports)",
+        "recommended_action": "Confirm with user: delete dead module OR add to .arch-graph-ignore.json roots"
+      },
+      {
+        "module": ".output/server/index.mjs",
+        "line_range": "L1-L60",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced non-root module (0 incoming imports)",
+        "recommended_action": "Confirm with user: delete dead module OR add to .arch-graph-ignore.json roots"
+      },
+      {
+        "module": "eslint.config.js",
+        "line_range": "L1-L40",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced non-root module (0 incoming imports)",
+        "recommended_action": "Confirm with user: delete dead module OR add to .arch-graph-ignore.json roots"
+      },
+      {
+        "module": "scripts/ensure-publish.js",
+        "line_range": "L1-L52",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced non-root module (0 incoming imports)",
+        "recommended_action": "Confirm with user: delete dead module OR add to .arch-graph-ignore.json roots"
+      },
+      {
+        "module": "src/components/ui/accordion.tsx",
+        "line_range": "L1-L51",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced non-root module (0 incoming imports)",
+        "recommended_action": "Confirm with user: delete dead module OR add to .arch-graph-ignore.json roots"
+      },
+      {
+        "module": "src/components/ui/alert-dialog.tsx",
+        "line_range": "L1-L60",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced non-root module (0 incoming imports)",
+        "recommended_action": "Confirm with user: delete dead module OR add to .arch-graph-ignore.json roots"
+      },
+      {
+        "module": "src/components/ui/alert.tsx",
+        "line_range": "L1-L49",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced non-root module (0 incoming imports)",
+        "recommended_action": "Confirm with user: delete dead module OR add to .arch-graph-ignore.json roots"
+      },
+      {
+        "module": "src/components/ui/aspect-ratio.tsx",
+        "line_range": "L1-L5",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced non-root module (0 incoming imports)",
+        "recommended_action": "Confirm with user: delete dead module OR add to .arch-graph-ignore.json roots"
+      },
+      {
+        "module": "src/components/ui/avatar.tsx",
+        "line_range": "L1-L47",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced non-root module (0 incoming imports)",
+        "recommended_action": "Confirm with user: delete dead module OR add to .arch-graph-ignore.json roots"
+      },
+      {
+        "module": "src/components/ui/badge.tsx",
+        "line_range": "L1-L32",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced non-root module (0 incoming imports)",
+        "recommended_action": "Confirm with user: delete dead module OR add to .arch-graph-ignore.json roots"
+      },
+      {
+        "module": "src/components/ui/breadcrumb.tsx",
+        "line_range": "L1-L60",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced non-root module (0 incoming imports)",
+        "recommended_action": "Confirm with user: delete dead module OR add to .arch-graph-ignore.json roots"
+      },
+      {
+        "module": "src/components/ui/calendar.tsx",
+        "line_range": "L1-L60",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced non-root module (0 incoming imports)",
+        "recommended_action": "Confirm with user: delete dead module OR add to .arch-graph-ignore.json roots"
+      },
+      {
+        "module": "src/components/ui/card.tsx",
+        "line_range": "L1-L55",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced non-root module (0 incoming imports)",
+        "recommended_action": "Confirm with user: delete dead module OR add to .arch-graph-ignore.json roots"
+      },
+      {
+        "module": "src/components/ui/carousel.tsx",
+        "line_range": "L1-L60",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced non-root module (0 incoming imports)",
+        "recommended_action": "Confirm with user: delete dead module OR add to .arch-graph-ignore.json roots"
+      },
+      {
+        "module": "src/components/ui/chart.tsx",
+        "line_range": "L1-L60",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced non-root module (0 incoming imports)",
+        "recommended_action": "Confirm with user: delete dead module OR add to .arch-graph-ignore.json roots"
+      },
+      {
+        "module": "src/components/ui/checkbox.tsx",
+        "line_range": "L1-L26",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced non-root module (0 incoming imports)",
+        "recommended_action": "Confirm with user: delete dead module OR add to .arch-graph-ignore.json roots"
+      },
+      {
+        "module": "src/components/ui/collapsible.tsx",
+        "line_range": "L1-L11",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced non-root module (0 incoming imports)",
+        "recommended_action": "Confirm with user: delete dead module OR add to .arch-graph-ignore.json roots"
+      },
+      {
+        "module": "src/components/ui/command.tsx",
+        "line_range": "L1-L60",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced non-root module (0 incoming imports)",
+        "recommended_action": "Confirm with user: delete dead module OR add to .arch-graph-ignore.json roots"
+      },
+      {
+        "module": "src/components/ui/context-menu.tsx",
+        "line_range": "L1-L60",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced non-root module (0 incoming imports)",
+        "recommended_action": "Confirm with user: delete dead module OR add to .arch-graph-ignore.json roots"
+      },
+      {
+        "module": "src/components/ui/drawer.tsx",
+        "line_range": "L1-L60",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced non-root module (0 incoming imports)",
+        "recommended_action": "Confirm with user: delete dead module OR add to .arch-graph-ignore.json roots"
+      },
+      {
+        "module": "src/components/ui/dropdown-menu.tsx",
+        "line_range": "L1-L60",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced non-root module (0 incoming imports)",
+        "recommended_action": "Confirm with user: delete dead module OR add to .arch-graph-ignore.json roots"
+      },
+      {
+        "module": "src/components/ui/form.tsx",
+        "line_range": "L1-L60",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced non-root module (0 incoming imports)",
+        "recommended_action": "Confirm with user: delete dead module OR add to .arch-graph-ignore.json roots"
+      },
+      {
+        "module": "src/components/ui/hover-card.tsx",
+        "line_range": "L1-L27",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced non-root module (0 incoming imports)",
+        "recommended_action": "Confirm with user: delete dead module OR add to .arch-graph-ignore.json roots"
+      },
+      {
+        "module": "src/components/ui/input-otp.tsx",
+        "line_range": "L1-L60",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced non-root module (0 incoming imports)",
+        "recommended_action": "Confirm with user: delete dead module OR add to .arch-graph-ignore.json roots"
+      },
+      {
+        "module": "src/components/ui/menubar.tsx",
+        "line_range": "L1-L60",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced non-root module (0 incoming imports)",
+        "recommended_action": "Confirm with user: delete dead module OR add to .arch-graph-ignore.json roots"
+      },
+      {
+        "module": "src/components/ui/navigation-menu.tsx",
+        "line_range": "L1-L60",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced non-root module (0 incoming imports)",
+        "recommended_action": "Confirm with user: delete dead module OR add to .arch-graph-ignore.json roots"
+      },
+      {
+        "module": "src/components/ui/pagination.tsx",
+        "line_range": "L1-L60",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced non-root module (0 incoming imports)",
+        "recommended_action": "Confirm with user: delete dead module OR add to .arch-graph-ignore.json roots"
+      },
+      {
+        "module": "src/components/ui/popover.tsx",
+        "line_range": "L1-L31",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced non-root module (0 incoming imports)",
+        "recommended_action": "Confirm with user: delete dead module OR add to .arch-graph-ignore.json roots"
+      },
+      {
+        "module": "src/components/ui/progress.tsx",
+        "line_range": "L1-L25",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced non-root module (0 incoming imports)",
+        "recommended_action": "Confirm with user: delete dead module OR add to .arch-graph-ignore.json roots"
+      },
+      {
+        "module": "src/components/ui/radio-group.tsx",
+        "line_range": "L1-L36",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced non-root module (0 incoming imports)",
+        "recommended_action": "Confirm with user: delete dead module OR add to .arch-graph-ignore.json roots"
+      },
+      {
+        "module": "src/components/ui/resizable.tsx",
+        "line_range": "L1-L37",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced non-root module (0 incoming imports)",
+        "recommended_action": "Confirm with user: delete dead module OR add to .arch-graph-ignore.json roots"
+      },
+      {
+        "module": "src/components/ui/scroll-area.tsx",
+        "line_range": "L1-L44",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced non-root module (0 incoming imports)",
+        "recommended_action": "Confirm with user: delete dead module OR add to .arch-graph-ignore.json roots"
+      },
+      {
+        "module": "src/components/ui/select.tsx",
+        "line_range": "L1-L60",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced non-root module (0 incoming imports)",
+        "recommended_action": "Confirm with user: delete dead module OR add to .arch-graph-ignore.json roots"
+      },
+      {
+        "module": "src/components/ui/sidebar.tsx",
+        "line_range": "L1-L60",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced non-root module (0 incoming imports)",
+        "recommended_action": "Confirm with user: delete dead module OR add to .arch-graph-ignore.json roots"
+      },
+      {
+        "module": "src/components/ui/slider.tsx",
+        "line_range": "L1-L23",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced non-root module (0 incoming imports)",
+        "recommended_action": "Confirm with user: delete dead module OR add to .arch-graph-ignore.json roots"
+      },
+      {
+        "module": "src/components/ui/sonner.tsx",
+        "line_range": "L1-L23",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced non-root module (0 incoming imports)",
+        "recommended_action": "Confirm with user: delete dead module OR add to .arch-graph-ignore.json roots"
+      },
+      {
+        "module": "src/components/ui/switch.tsx",
+        "line_range": "L1-L27",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced non-root module (0 incoming imports)",
+        "recommended_action": "Confirm with user: delete dead module OR add to .arch-graph-ignore.json roots"
+      },
+      {
+        "module": "src/components/ui/table.tsx",
+        "line_range": "L1-L60",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced non-root module (0 incoming imports)",
+        "recommended_action": "Confirm with user: delete dead module OR add to .arch-graph-ignore.json roots"
+      },
+      {
+        "module": "src/components/ui/tabs.tsx",
+        "line_range": "L1-L53",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced non-root module (0 incoming imports)",
+        "recommended_action": "Confirm with user: delete dead module OR add to .arch-graph-ignore.json roots"
+      },
+      {
+        "module": "src/components/ui/textarea.tsx",
+        "line_range": "L1-L21",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced non-root module (0 incoming imports)",
+        "recommended_action": "Confirm with user: delete dead module OR add to .arch-graph-ignore.json roots"
+      },
+      {
+        "module": "src/components/ui/toggle-group.tsx",
+        "line_range": "L1-L57",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced non-root module (0 incoming imports)",
+        "recommended_action": "Confirm with user: delete dead module OR add to .arch-graph-ignore.json roots"
+      },
+      {
+        "module": "src/test/setup.ts",
+        "line_range": "L1-L23",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced non-root module (0 incoming imports)",
+        "recommended_action": "Confirm with user: delete dead module OR add to .arch-graph-ignore.json roots"
+      },
+      {
+        "module": "vite.config.ts",
+        "line_range": "L1-L15",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced non-root module (0 incoming imports)",
+        "recommended_action": "Confirm with user: delete dead module OR add to .arch-graph-ignore.json roots"
+      },
+      {
+        "module": "vitest.config.ts",
+        "line_range": "L1-L16",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced non-root module (0 incoming imports)",
+        "recommended_action": "Confirm with user: delete dead module OR add to .arch-graph-ignore.json roots"
+      },
+      {
+        "module": ".output/server/_chunks/ssr-renderer.mjs",
+        "line_range": "L3-L18",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `fetchViteEnv` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@radix-ui/react-compose-refs+[...].mjs",
+        "line_range": "L57-L72",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `ComponentDummy` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@radix-ui/react-compose-refs+[...].mjs",
+        "line_range": "L59-L74",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `PureComponent` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@radix-ui/react-compose-refs+[...].mjs",
+        "line_range": "L70-L85",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `noop` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@radix-ui/react-compose-refs+[...].mjs",
+        "line_range": "L155-L170",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `mapChildren` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@radix-ui/react-compose-refs+[...].mjs",
+        "line_range": "L163-L178",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `lazyInitializer` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@radix-ui/react-compose-refs+[...].mjs",
+        "line_range": "L205-L220",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `addTransitionType` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@radix-ui/react-slot+[...].mjs",
+        "line_range": "L10-L25",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `isFunction` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@radix-ui/react-slot+[...].mjs",
+        "line_range": "L46-L61",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `createSlot` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@radix-ui/react-slot+[...].mjs",
+        "line_range": "L82-L97",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `createSlottable` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L352-L367",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `compileDecodeCharMap` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L603-L618",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `sortDynamic` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L644-L659",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `processRouteMasks` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L659-L674",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `findFlatMatch` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L670-L685",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `findSingleMatch` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L682-L697",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `findRouteMatch` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L702-L717",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `processRouteTree` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L1031-L1046",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `getSafeSessionStorage` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L1132-L1147",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `parseSearchWith` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L1161-L1176",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `stringifySearchWith` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L1184-L1199",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `rewriteBasepath` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L1227-L1242",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `createNonReactiveMutableStore` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L1239-L1254",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `createNonReactiveReadonlyStore` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L1244-L1259",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `createRouterStores` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L1487-L1502",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `build` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L1622-L1637",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `consider` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L1634-L1649",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `invalidate` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L1774-L1789",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `previousAt` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L1955-L1970",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `legacyMiddleware` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L2009-L2024",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `findGlobalNotFoundRouteId` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L2021-L2036",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `extractStrictParams` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L2265-L2280",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `loadResource` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L2299-L2314",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `settleInto` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L2310-L2325",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `cacheLoaderMatch` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L2322-L2337",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `getParentSnapshot` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L2389-L2404",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `chunkFailure` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L2684-L2699",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `preloadClientRoute` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L3288-L3303",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `loadServerRoute` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L3441-L3456",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `composeSsrBodyScripts` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L3794-L3809",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `createSymbolStringTable` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L3800-L3815",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `createInverseSymbolTable` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L3835-L3850",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `createErrorConstructorStringTable` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L3946-L3961",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `getErrorMessageProd` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L3970-L3985",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `getSpecificErrorMessage` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L4028-L4043",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `getCrossReferenceHeader` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L4289-L4304",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `ErrorComponent` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L4359-L4374",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `useHydrated` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L4392-L4407",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `createReactiveSystem` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L4400-L4415",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `link` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L4442-L4457",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `propagate` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L4485-L4500",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `checkDirty` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L4578-L4593",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `purgeDeps` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L4627-L4642",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `checkIfSnapshotChanged` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L4681-L4696",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `memoizedSelector` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L4754-L4769",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `useLoaderData` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L4777-L4792",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `useLoaderDeps` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L4800-L4815",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `useParams` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L4826-L4841",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `useSearch` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L4853-L4868",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `useNavigate` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L4886-L4901",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `useLinkProps` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L4992-L5007",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `areLinkPropsEqual` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L5214-L5229",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `CatchNotFound` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L5232-L5247",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `DefaultGlobalNotFound` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L5240-L5255",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `ScriptOnce` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L5257-L5272",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `renderRouteNotFound` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L5285-L5300",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `ScrollRestoration` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L5305-L5320",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `MatchView` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L5432-L5447",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `Matches` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L5439-L5454",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `MatchesInner` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L5491-L5506",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `RouterContextProvider` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L5548-L5563",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `setScriptAttrs` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L5552-L5567",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `Asset` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L5586-L5601",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `Script` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L5643-L5658",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `buildTagsFromMatches` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L5798-L5813",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `getParts` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L5808-L5823",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `renderScripts` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L5922-L5937",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `escapeAttribute` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L5925-L5940",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `createInitialTags` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L6295-L6310",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `getSsrStatus` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L6298-L6313",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `createSsrStreamResponse` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L6429-L6444",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `disarm` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L6470-L6485",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `transformReadableStreamWithRouter` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L6868-L6883",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `noop` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L6900-L6915",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `getCrossOriginStringAs` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L7003-L7018",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `checkDCE` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L7084-L7099",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `handleErrorInNextTick` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L7120-L7135",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `byteLengthOfChunk` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L7292-L7307",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `scriptReplacer` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L7408-L7423",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `createRootFormatContext` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L7503-L7518",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `pushAdditionalFormField` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L7715-L7730",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `styleReplacer` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L8552-L8567",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `flushStyleTagsLateForBoundary` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L8568-L8583",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `hasStylesToHoist` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L8581-L8596",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `flushResource` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L8586-L8601",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `flushStyleInPreamble` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L8597-L8612",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `flushStylesInPreamble` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L8618-L8633",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `preloadLateStyle` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L8637-L8652",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `preloadLateStyles` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L8721-L8736",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `prefetchDNS` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L8740-L8755",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `preconnect` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L8768-L8783",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `preload` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L8836-L8851",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `preloadModule` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L8866-L8881",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `preinitStyle` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L8889-L8904",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `preinitScript` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L8902-L8917",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `preinitModuleScript` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L8928-L8943",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `escapeHrefForLinkHeaderURLContextReplacer` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L8938-L8953",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `escapeStringForLinkHeaderQuotedParamValueContextReplacer` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L8949-L8964",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `hoistStyleQueueDependency` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L8952-L8967",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `hoistStylesheetDependency` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L9087-L9102",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `clz32Fallback` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L9091-L9106",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `noop` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L9202-L9217",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `basicStateReducer` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L9205-L9220",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `useReducer` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L9254-L9269",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `dispatchAction` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L9265-L9280",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `throwOnUseEffectEventCall` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L9268-L9283",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `unsupportedStartTransition` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L9271-L9286",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `unsupportedSetOptimisticState` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L9274-L9289",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `useActionState` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L9325-L9340",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `unsupportedRefresh` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L9412-L9427",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `prepareStackTrace` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L9557-L9572",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `defaultErrorHandler` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L9607-L9622",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `createPrerenderRequest` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L9629-L9644",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `resumeAndPrerenderRequest` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L10655-L10670",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `abortTaskSoft` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L11253-L11268",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `startWork` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L11303-L11318",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `attachAbortSignal` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L11342-L11357",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `getPostponedState` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L11382-L11397",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `ensureCorrectIsomorphicReactVersion` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L11729-L11744",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `scriptReplacer` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L11842-L11857",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `pushAdditionalFormField` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L12048-L12063",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `styleReplacer` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L12808-L12823",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `flushStyleTagsLateForBoundary` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L12824-L12839",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `hasStylesToHoist` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L12837-L12852",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `flushResource` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L12842-L12857",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `flushStyleInPreamble` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L12848-L12863",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `flushStylesInPreamble` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L12869-L12884",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `preloadLateStyle` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L12888-L12903",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `preloadLateStyles` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L12969-L12984",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `prefetchDNS` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L12988-L13003",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `preconnect` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L13016-L13031",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `preload` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L13084-L13099",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `preloadModule` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L13114-L13129",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `preinitStyle` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L13137-L13152",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `preinitScript` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L13150-L13165",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `preinitModuleScript` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L13176-L13191",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `escapeHrefForLinkHeaderURLContextReplacer` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L13186-L13201",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `escapeStringForLinkHeaderQuotedParamValueContextReplacer` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L13197-L13212",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `hoistStyleQueueDependency` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L13200-L13215",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `hoistStylesheetDependency` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L13422-L13437",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `clz32Fallback` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L13426-L13441",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `noop` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L13537-L13552",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `basicStateReducer` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L13540-L13555",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `useReducer` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L13589-L13604",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `dispatchAction` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L13600-L13615",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `throwOnUseEffectEventCall` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L13603-L13618",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `unsupportedStartTransition` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L13606-L13621",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `unsupportedSetOptimisticState` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L13609-L13624",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `useActionState` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L13660-L13675",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `unsupportedRefresh` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L13882-L13897",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `defaultErrorHandler` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L14907-L14922",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `abortTaskSoft` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L15565-L15580",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `renderToStringImpl` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L15624-L15639",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `isBot` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "line_range": "L15672-L15687",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `abortPipeable` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/router-core+[...].mjs",
+        "line_range": "L109-L124",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `createConstantNode` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/router-core+[...].mjs",
+        "line_range": "L239-L254",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `promiseToResult` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/router-core+[...].mjs",
+        "line_range": "L433-L448",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `createAsyncParserContext` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/router-core+[...].mjs",
+        "line_range": "L436-L451",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `ignoreRejection` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/router-core+[...].mjs",
+        "line_range": "L443-L458",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `handleChildPromises` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/router-core+[...].mjs",
+        "line_range": "L562-L577",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `parseStreamHandle` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/router-core+[...].mjs",
+        "line_range": "L710-L725",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `parseTopAsync` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/router-core+[...].mjs",
+        "line_range": "L1276-L1291",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `serializePromiseResult` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/router-core+[...].mjs",
+        "line_range": "L1288-L1303",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `serializeIteratorFactory` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/router-core+[...].mjs",
+        "line_range": "L1300-L1315",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `serializeIteratorFactoryInstance` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/router-core+[...].mjs",
+        "line_range": "L1303-L1318",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `serializeAsyncIteratorFactory` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/router-core+[...].mjs",
+        "line_range": "L1321-L1336",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `serializeStreamConstructor` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/router-core+[...].mjs",
+        "line_range": "L1331-L1346",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `serializeStreamCall` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/router-core+[...].mjs",
+        "line_range": "L1362-L1377",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `serializeAssignable` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/router-core+[...].mjs",
+        "line_range": "L1700-L1715",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `parsePluginStream` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/router-core+[...].mjs",
+        "line_range": "L1736-L1751",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `subscribeStream` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/router-core+[...].mjs",
+        "line_range": "L1757-L1772",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `consumeLiveStream` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/router-core+[...].mjs",
+        "line_range": "L1764-L1779",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `wrapPromiseResult` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/router-core+[...].mjs",
+        "line_range": "L1767-L1782",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `handlePromise` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/router-core+[...].mjs",
+        "line_range": "L1771-L1786",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `watchPromise` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/router-core+[...].mjs",
+        "line_range": "L2079-L2094",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `destroyStreamParse` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/router-core+[...].mjs",
+        "line_range": "L2092-L2107",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `crossSerializeStream` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/router-core+[...].mjs",
+        "line_range": "L2233-L2248",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `encodeText` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/router-core+[...].mjs",
+        "line_range": "L2241-L2256",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `decodeText` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/router-core+[...].mjs",
+        "line_range": "L2290-L2305",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `fromEncodedStream` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/router-core+[...].mjs",
+        "line_range": "L2374-L2389",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `claim` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/router-core+[...].mjs",
+        "line_range": "L2430-L2445",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `toAsyncIterable` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/router-core+[...].mjs",
+        "line_range": "L2533-L2548",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `createDefaultSerovalPlugins` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/router-core+[...].mjs",
+        "line_range": "L2577-L2592",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `makeSsrSerovalPlugin` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/router-core+[...].mjs",
+        "line_range": "L2599-L2614",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `makeFactoryPlugin` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/router-core+[...].mjs",
+        "line_range": "L2644-L2659",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `dehydrateMatch` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/router-core+[...].mjs",
+        "line_range": "L2666-L2681",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `notifyAndClearListeners` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/router-core+[...].mjs",
+        "line_range": "L2692-L2707",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `getInlineCssAssetForPreparedRoutes` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/router-core+[...].mjs",
+        "line_range": "L2696-L2711",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `getMatchedRoutesCacheKey` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/router-core+[...].mjs",
+        "line_range": "L2701-L2716",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `getPreparedMatchedManifestRoutes` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/router-core+[...].mjs",
+        "line_range": "L2794-L2809",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `composeManifest` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/router-core+[...].mjs",
+        "line_range": "L2877-L2892",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `completeScriptSerialization` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/h3+rou3+srvx.mjs",
+        "line_range": "L15-L30",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `isNonCanonicalPathname` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/h3+rou3+srvx.mjs",
+        "line_range": "L18-L33",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `canonicalPathname` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/h3+rou3+srvx.mjs",
+        "line_range": "L21-L36",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `decodePathname` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/h3+rou3+srvx.mjs",
+        "line_range": "L192-L207",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `logError` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/h3+rou3+srvx.mjs",
+        "line_range": "L204-L219",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `observeDispose` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/h3+rou3+srvx.mjs",
+        "line_range": "L237-L252",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `prepareResponse` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/h3+rou3+srvx.mjs",
+        "line_range": "L503-L518",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `createDispatcher` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/h3+rou3+srvx.mjs",
+        "line_range": "L504-L519",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `notFound` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/h3-v2+rou3+srvx.mjs",
+        "line_range": "L12-L27",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `decodePathname` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/h3-v2+rou3+srvx.mjs",
+        "line_range": "L182-L197",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `prepareResponse` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/hookable.mjs",
+        "line_range": "L2-L17",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `callHooks` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/react+tanstack__react-query.mjs",
+        "line_range": "L16-L31",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `jsxProd` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/seroval.mjs",
+        "line_range": "L105-L120",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `compareNumbers` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/seroval.mjs",
+        "line_range": "L108-L123",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `createVanillaDeserializerContext` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/seroval.mjs",
+        "line_range": "L136-L151",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `deserializeReference` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/seroval.mjs",
+        "line_range": "L144-L159",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `deserializeArray` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/seroval.mjs",
+        "line_range": "L205-L220",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `deserializeObject` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/seroval.mjs",
+        "line_range": "L211-L226",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `deserializeDate` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/seroval.mjs",
+        "line_range": "L214-L229",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `deserializeTemporal` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/seroval.mjs",
+        "line_range": "L219-L234",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `deserializeRegExp` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/seroval.mjs",
+        "line_range": "L235-L250",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `deserializeSet` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/seroval.mjs",
+        "line_range": "L241-L256",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `deserializeMap` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/seroval.mjs",
+        "line_range": "L248-L263",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `deserializeArrayBuffer` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/seroval.mjs",
+        "line_range": "L255-L270",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `deserializeView` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/seroval.mjs",
+        "line_range": "L279-L294",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `deserializeAggregateError` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/seroval.mjs",
+        "line_range": "L283-L298",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `deserializeError` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/seroval.mjs",
+        "line_range": "L288-L303",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `deserializePromise` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/seroval.mjs",
+        "line_range": "L300-L315",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `deserializeBoxed` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/seroval.mjs",
+        "line_range": "L324-L339",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `deserializePlugin` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/seroval.mjs",
+        "line_range": "L346-L361",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `deserializePromiseConstructor` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/seroval.mjs",
+        "line_range": "L352-L367",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `deserializePromiseFulfill` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/seroval.mjs",
+        "line_range": "L367-L382",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `deserializeIteratorFactoryInstance` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/seroval.mjs",
+        "line_range": "L373-L388",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `deserializeAsyncIteratorFactoryInstance` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/seroval.mjs",
+        "line_range": "L379-L394",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `deserializeStreamConstructor` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/seroval.mjs",
+        "line_range": "L389-L404",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `deserializeStreamCall` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/seroval.mjs",
+        "line_range": "L399-L414",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `deserializeIteratorFactory` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/seroval.mjs",
+        "line_range": "L402-L417",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `deserializeAsyncIteratorFactory` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/seroval.mjs",
+        "line_range": "L408-L423",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `deserializeSequence` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/seroval.mjs",
+        "line_range": "L471-L486",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `deserializeTop` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/tailwind-merge.mjs",
+        "line_range": "L26-L41",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `getClassGroupId` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/tailwind-merge.mjs",
+        "line_range": "L31-L46",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `getConflictingClassGroupIds` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/tailwind-merge.mjs",
+        "line_range": "L395-L410",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `initTailwindMerge` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/tailwind-merge.mjs",
+        "line_range": "L414-L429",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `themeGetter` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/tanstack__history.mjs",
+        "line_range": "L180-L195",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `_setBlockers` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/tanstack__history.mjs",
+        "line_range": "L223-L238",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `onPushPopEvent` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/tanstack__history.mjs",
+        "line_range": "L259-L274",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `onBeforeUnload` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/tanstack__query-core.mjs",
+        "line_range": "L315-L330",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `systemSetTimeoutZero` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/tanstack__query-core.mjs",
+        "line_range": "L324-L339",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `noop` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/tanstack__query-core.mjs",
+        "line_range": "L340-L355",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `isValidTimeout` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/tanstack__query-core.mjs",
+        "line_range": "L350-L365",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `timeUntilStale` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/tanstack__query-core.mjs",
+        "line_range": "L360-L375",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `resolveQueryValue` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/tanstack__query-core.mjs",
+        "line_range": "L378-L393",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `matchQuery` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/tanstack__query-core.mjs",
+        "line_range": "L411-L426",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `matchMutation` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/tanstack__query-core.mjs",
+        "line_range": "L549-L564",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `replaceData` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/tanstack__query-core.mjs",
+        "line_range": "L642-L657",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `infiniteQueryBehavior` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/tanstack__query-core.mjs",
+        "line_range": "L653-L668",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `fetchFn` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/tanstack__query-core.mjs",
+        "line_range": "L730-L745",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `getPreviousPageParam` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/tanstack__query-core.mjs",
+        "line_range": "L745-L760",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `createNotifyManager` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/tanstack__query-core.mjs",
+        "line_range": "L1008-L1023",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `defaultRetryDelay` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/tanstack__query-core.mjs",
+        "line_range": "L1053-L1068",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `createRetryer` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/tanstack__query-core.mjs",
+        "line_range": "L1073-L1088",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `cancelRetry` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/tanstack__query-core.mjs",
+        "line_range": "L1076-L1091",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `continueRetry` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/tanstack__query-core.mjs",
+        "line_range": "L1528-L1543",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `fetchFn` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/tanstack__query-core.mjs",
+        "line_range": "L1544-L1559",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `createFetchContext` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/tanstack__query-core.mjs",
+        "line_range": "L1591-L1606",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `fetchPromise` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/tanstack__query-core.mjs",
+        "line_range": "L1902-L1917",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `onContinue` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/tanstack__query-core.mjs",
+        "line_range": "L2057-L2072",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `getDefaultState` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_libs/tanstack__query-core.mjs",
+        "line_range": "L2302-L2317",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `scopeFor` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_ssr/createCsrfMiddleware-B2To0gPJ.mjs",
+        "line_range": "L7-L22",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `setValidator` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_ssr/createCsrfMiddleware-B2To0gPJ.mjs",
+        "line_range": "L37-L52",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `isCsrfRequestAllowed` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_ssr/createCsrfMiddleware-B2To0gPJ.mjs",
+        "line_range": "L77-L92",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `getFailureResponse` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_ssr/router-BfpdOP7V.mjs",
+        "line_range": "L116-L131",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `NotFoundComponent` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_ssr/router-BfpdOP7V.mjs",
+        "line_range": "L150-L165",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `ErrorComponent` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_ssr/router-BfpdOP7V.mjs",
+        "line_range": "L308-L323",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `RootShell` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_ssr/router-BfpdOP7V.mjs",
+        "line_range": "L320-L335",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `RootComponent` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_ssr/server-D8mjWOro.mjs",
+        "line_range": "L14-L29",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `StartServer` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_ssr/server-D8mjWOro.mjs",
+        "line_range": "L102-L117",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `getStartManifest` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_ssr/server-D8mjWOro.mjs",
+        "line_range": "L123-L138",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `getServerFnById` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_ssr/server-D8mjWOro.mjs",
+        "line_range": "L158-L173",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `getSerovalPlugins` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_ssr/server-D8mjWOro.mjs",
+        "line_range": "L260-L275",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `clearAdmission` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_ssr/server-D8mjWOro.mjs",
+        "line_range": "L283-L298",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `pumpRawStream` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_ssr/server-D8mjWOro.mjs",
+        "line_range": "L313-L328",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `pumpRecords` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_ssr/server-D8mjWOro.mjs",
+        "line_range": "L506-L521",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `serializeResult` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_ssr/server-D8mjWOro.mjs",
+        "line_range": "L688-L703",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `isNotFoundResponse` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_ssr/server-D8mjWOro.mjs",
+        "line_range": "L907-L922",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `createEarlyHintsCollector` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_ssr/server-D8mjWOro.mjs",
+        "line_range": "L1111-L1126",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `createCachedBaseManifestLoader` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_ssr/server-D8mjWOro.mjs",
+        "line_range": "L1289-L1304",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `throwIfMayNotDefer` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_ssr/server-D8mjWOro.mjs",
+        "line_range": "L1465-L1480",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `createStartHandler` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_ssr/server-D8mjWOro.mjs",
+        "line_range": "L1474-L1489",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `startRequestResolver` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_ssr/server-D8mjWOro.mjs",
+        "line_range": "L1549-L1564",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `executeRouter` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_ssr/server-D8mjWOro.mjs",
+        "line_range": "L1662-L1677",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `withParsedParams` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_ssr/ssr.mjs",
+        "line_range": "L4-L19",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `record` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_ssr/ssr.mjs",
+        "line_range": "L12-L27",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `describeError` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_ssr/ssr.mjs",
+        "line_range": "L39-L54",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `isErrorLike` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_ssr/ssr.mjs",
+        "line_range": "L95-L110",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `getServerEntry` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_ssr/ssr.mjs",
+        "line_range": "L99-L114",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `normalizeCatastrophicSsrResponse` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/_ssr/start-DiXqMXUp.mjs",
+        "line_range": "L4-L19",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `dedupeSerializationAdapters` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/index.mjs",
+        "line_range": "L6-L21",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `lazyService` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/index.mjs",
+        "line_range": "L387-L402",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `isPublicAssetURL` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/index.mjs",
+        "line_range": "L439-L454",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `defaultHandler` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/index.mjs",
+        "line_range": "L483-L498",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `captureError` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": ".output/server/index.mjs",
+        "line_range": "L578-L593",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `createHandler` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": "src/components/ui/carousel.tsx",
+        "line_range": "L30-L45",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `useCarousel` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": "src/components/ui/chart.tsx",
+        "line_range": "L24-L39",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `useChart` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": "src/components/ui/chart.tsx",
+        "line_range": "L299-L314",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `getPayloadConfigFromPayload` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": "src/lib/error-capture.ts",
+        "line_range": "L6-L21",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `record` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": "src/lib/error-capture.ts",
+        "line_range": "L47-L62",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `isErrorLike` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": "src/routes/__root.tsx",
+        "line_range": "L32-L47",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `NotFoundComponent` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": "src/routes/__root.tsx",
+        "line_range": "L57-L72",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `ErrorComponent` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": "src/routes/__root.tsx",
+        "line_range": "L198-L213",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `RootShell` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": "src/routes/__root.tsx",
+        "line_range": "L216-L231",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `RootComponent` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": "src/routes/apps.tsx",
+        "line_range": "L48-L63",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `AppsPage` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": "src/routes/contact.tsx",
+        "line_range": "L51-L66",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `ContactPage` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": "src/routes/services.tsx",
+        "line_range": "L45-L60",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `ServicesPage` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": "src/routes/work.tsx",
+        "line_range": "L112-L127",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `WorkPage` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": "src/server.ts",
+        "line_range": "L11-L26",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `getServerEntry` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      },
+      {
+        "module": "src/server.ts",
+        "line_range": "L23-L38",
+        "severity": "Confirm Before Delete",
+        "reason": "Unreferenced function `normalizeCatastrophicSsrResponse` (0 detected callers/handlers/API calls)",
+        "recommended_action": "Confirm with user: delete dead function OR wire/export it"
+      }
+    ]
+  },
+  "what_not_to_fix": {
+    "declared_roots": [
+      {
+        "module": "src/routes/index.tsx",
+        "reason": "Declared root, test, entrypoint, or route handler"
+      },
+      {
+        "module": "src/test/app-routing.test.tsx",
+        "reason": "Declared root, test, entrypoint, or route handler"
+      },
+      {
+        "module": "src/test/commercial-offer.test.ts",
+        "reason": "Declared root, test, entrypoint, or route handler"
+      },
+      {
+        "module": "src/test/interest-form.test.ts",
+        "reason": "Declared root, test, entrypoint, or route handler"
+      }
+    ],
+    "ignored_directories": [],
+    "dynamic_hooks": [
+      {
+        "module": ".output/server/_chunks/ssr-renderer.mjs",
+        "symbol": "ssrRenderer",
+        "line_range": "L11-L11",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": ".output/server/_libs/@radix-ui/react-compose-refs+[...].mjs",
+        "symbol": "useComposedRefs",
+        "line_range": "L425-L427",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "symbol": "isNotFound",
+        "line_range": "L8-L10",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "symbol": "isRedirect",
+        "line_range": "L47-L49",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "symbol": "dehydrateSsrMatchId",
+        "line_range": "L52-L54",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "symbol": "isPromise",
+        "line_range": "L131-L133",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "symbol": "isDangerousProtocol",
+        "line_range": "L207-L212",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "symbol": "decodePath",
+        "line_range": "L231-L246",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "symbol": "createSieveCache",
+        "line_range": "L409-L450",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "symbol": "invariant",
+        "line_range": "L453-L455",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "symbol": "executeRewriteInput",
+        "line_range": "L1207-L1214",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "symbol": "_getRenderedMatches",
+        "line_range": "L2057-L2060",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "symbol": "abort",
+        "line_range": "L2088-L2089",
+        "reason": "Framework/route/CLI hook (ui_handler)"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "symbol": "waitForReason",
+        "line_range": "L2735-L2754",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "symbol": "abort",
+        "line_range": "L2742-L2743",
+        "reason": "Framework/route/CLI hook (ui_handler)"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "symbol": "abortLane",
+        "line_range": "L3163-L3167",
+        "reason": "Framework/route/CLI hook (ui_handler)"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "symbol": "getScriptPreloadAttrs",
+        "line_range": "L3360-L3371",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "symbol": "resolveManifestAssetLink",
+        "line_range": "L3372-L3378",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "symbol": "getStylesheetHref",
+        "line_range": "L3393-L3395",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "symbol": "resolveManifestCssLink",
+        "line_range": "L3396-L3402",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "symbol": "createInlineCssStyleAsset",
+        "line_range": "L3403-L3408",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "symbol": "createInlineCssPlaceholderAsset",
+        "line_range": "L3409-L3411",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "symbol": "instanceOf",
+        "line_range": "L3528-L3530",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "symbol": "optional",
+        "line_range": "L3532-L3534",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "symbol": "object",
+        "line_range": "L3539-L3549",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "symbol": "serializeString",
+        "line_range": "L3862-L3883",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "symbol": "deserializeString",
+        "line_range": "L3886-L3940",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "symbol": "getReferenceID",
+        "line_range": "L4037-L4039",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "symbol": "getReference",
+        "line_range": "L4040-L4043",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "symbol": "isSequence",
+        "line_range": "L4060-L4062",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "symbol": "createSequence",
+        "line_range": "L4063-L4065",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "symbol": "createSequenceFromIterable",
+        "line_range": "L4066-L4085",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "symbol": "sequenceToIterator",
+        "line_range": "L4087-L4089",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "symbol": "isLiveStream",
+        "line_range": "L4091-L4093",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "symbol": "isStream",
+        "line_range": "L4183-L4185",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "symbol": "createStream",
+        "line_range": "L4186-L4188",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "symbol": "streamToAsyncIterable",
+        "line_range": "L4190-L4192",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "symbol": "createPlugin",
+        "line_range": "L4193-L4195",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "symbol": "resolvePlugins",
+        "line_range": "L4222-L4232",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "symbol": "getPlainObjectPlugins",
+        "line_range": "L4237-L4245",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "symbol": "ClientOnly",
+        "line_range": "L4355-L4355",
+        "reason": "Framework/route/CLI hook (ui_handler)"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "symbol": "useRouter",
+        "line_range": "L4380-L4384",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "symbol": "createRootRouteWithContext",
+        "line_range": "L5081-L5085",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "symbol": "createFileRoute",
+        "line_range": "L5166-L5172",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "symbol": "lazyRouteComponent",
+        "line_range": "L5184-L5211",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "symbol": "RouterProvider",
+        "line_range": "L5516-L5516",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "symbol": "useRouterState",
+        "line_range": "L5537-L5544",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "symbol": "HeadContent",
+        "line_range": "L5778-L5786",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "symbol": "createHydrationScripts",
+        "line_range": "L6266-L6268",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "symbol": "isSsrResponse",
+        "line_range": "L6271-L6275",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "symbol": "normalizeSsrResponse",
+        "line_range": "L6276-L6283",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "symbol": "disposeSsrResponse",
+        "line_range": "L6289-L6293",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "symbol": "bindSsrResponseToRequest",
+        "line_range": "L6310-L6336",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "symbol": "abort",
+        "line_range": "L6316-L6318",
+        "reason": "Framework/route/CLI hook (ui_handler)"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "symbol": "replaceSsrResponse",
+        "line_range": "L6337-L6343",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "symbol": "stripSsrResponseBody",
+        "line_range": "L6344-L6351",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "symbol": "defineHandlerCallback",
+        "line_range": "L6352-L6354",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "symbol": "listener",
+        "line_range": "L6399-L6400",
+        "reason": "Framework/route/CLI hook (ui_handler)"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "symbol": "abort",
+        "line_range": "L11313-L11328",
+        "reason": "Framework/route/CLI hook (ui_handler)"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/react-router+[...].mjs",
+        "symbol": "abort",
+        "line_range": "L15537-L15550",
+        "reason": "Framework/route/CLI hook (ui_handler)"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/router-core+[...].mjs",
+        "symbol": "createSerializationAdapter",
+        "line_range": "L8-L10",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/router-core+[...].mjs",
+        "symbol": "decodeArrayBuffer",
+        "line_range": "L25-L31",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/router-core+[...].mjs",
+        "symbol": "getTypedArrayConstructor",
+        "line_range": "L32-L47",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/router-core+[...].mjs",
+        "symbol": "toCrossJSONAsync",
+        "line_range": "L2082-L2082",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/router-core+[...].mjs",
+        "symbol": "toCrossJSONStream",
+        "line_range": "L2117-L2131",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/router-core+[...].mjs",
+        "symbol": "makeSerovalPlugin",
+        "line_range": "L2136-L2156",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/router-core+[...].mjs",
+        "symbol": "abort",
+        "line_range": "L2267-L2269",
+        "reason": "Framework/route/CLI hook (ui_handler)"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/router-core+[...].mjs",
+        "symbol": "createRawStreamRPCPlugin",
+        "line_range": "L2554-L2569",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/router-core+[...].mjs",
+        "symbol": "attachRouterServerSsrUtils",
+        "line_range": "L2809-L2809",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/router-core+[...].mjs",
+        "symbol": "getNormalizedURL",
+        "line_range": "L2968-L2979",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": ".output/server/_libs/@tanstack/router-core+[...].mjs",
+        "symbol": "mergeHeaders",
+        "line_range": "L3031-L3039",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": ".output/server/_libs/class-variance-authority+clsx.mjs",
+        "symbol": "clsx",
+        "line_range": "L11-L14",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": ".output/server/_libs/h3+rou3+srvx.mjs",
+        "symbol": "toRequest",
+        "line_range": "L395-L402",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": ".output/server/_libs/h3+rou3+srvx.mjs",
+        "symbol": "defineLazyEventHandler",
+        "line_range": "L429-L445",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": ".output/server/_libs/h3-v2+rou3+srvx.mjs",
+        "symbol": "toResponse",
+        "line_range": "L157-L157",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": ".output/server/_libs/seroval.mjs",
+        "symbol": "fromJSON",
+        "line_range": "L484-L484",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": ".output/server/_libs/tanstack__history.mjs",
+        "symbol": "normalizeProtocolRelative",
+        "line_range": "L15-L18",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": ".output/server/_libs/tanstack__history.mjs",
+        "symbol": "createBrowserHistory",
+        "line_range": "L174-L344",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": ".output/server/_libs/tanstack__history.mjs",
+        "symbol": "createServerHistory",
+        "line_range": "L381-L383",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": ".output/server/_libs/tanstack__history.mjs",
+        "symbol": "parseHref",
+        "line_range": "L384-L403",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": ".output/server/_libs/tanstack__query-core.mjs",
+        "symbol": "listener",
+        "line_range": "L68-L72",
+        "reason": "Framework/route/CLI hook (ui_handler)"
+      },
+      {
+        "module": ".output/server/_libs/tanstack__query-core.mjs",
+        "symbol": "onlineListener",
+        "line_range": "L923-L930",
+        "reason": "Framework/route/CLI hook (ui_handler)"
+      },
+      {
+        "module": ".output/server/_libs/tanstack__query-core.mjs",
+        "symbol": "offlineListener",
+        "line_range": "L924-L930",
+        "reason": "Framework/route/CLI hook (ui_handler)"
+      },
+      {
+        "module": ".output/server/_ssr/apps-CbhtVOVD.mjs",
+        "symbol": "AppsPage",
+        "line_range": "L17-L235",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": ".output/server/_ssr/contact-D9dayVto.mjs",
+        "symbol": "ContactPage",
+        "line_range": "L10-L416",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": ".output/server/_ssr/routes-BLKluYzM.mjs",
+        "symbol": "IndexPage",
+        "line_range": "L8-L341",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": ".output/server/_ssr/server-D8mjWOro.mjs",
+        "symbol": "abortOutput",
+        "line_range": "L214-L219",
+        "reason": "Framework/route/CLI hook (ui_handler)"
+      },
+      {
+        "module": ".output/server/_ssr/server-D8mjWOro.mjs",
+        "symbol": "createServerEntry",
+        "line_range": "L1723-L1727",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": ".output/server/_ssr/services-BmTLwaYY.mjs",
+        "symbol": "ServicesPage",
+        "line_range": "L144-L444",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": ".output/server/_ssr/ssr.mjs",
+        "symbol": "renderErrorPage",
+        "line_range": "L64-L93",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": ".output/server/_ssr/work-C9GkMep4.mjs",
+        "symbol": "WorkPage",
+        "line_range": "L70-L245",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": "src/components/CloudBackdrop.tsx",
+        "symbol": "CloudBackdrop",
+        "line_range": "L5-L93",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": "src/components/MarketingFlyerCard.tsx",
+        "symbol": "MarketingFlyerCard",
+        "line_range": "L24-L24",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": "src/components/ui/alert-dialog.tsx",
+        "symbol": "AlertDialogHeader",
+        "line_range": "L45-L47",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": "src/components/ui/alert-dialog.tsx",
+        "symbol": "AlertDialogFooter",
+        "line_range": "L50-L53",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": "src/components/ui/badge.tsx",
+        "symbol": "Badge",
+        "line_range": "L27-L28",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": "src/components/ui/breadcrumb.tsx",
+        "symbol": "BreadcrumbSeparator",
+        "line_range": "L67-L72",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": "src/components/ui/breadcrumb.tsx",
+        "symbol": "BreadcrumbEllipsis",
+        "line_range": "L79-L84",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": "src/components/ui/calendar.tsx",
+        "symbol": "Calendar",
+        "line_range": "L9-L19",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": "src/components/ui/calendar.tsx",
+        "symbol": "CalendarDayButton",
+        "line_range": "L138-L144",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": "src/components/ui/chart.tsx",
+        "symbol": "ChartStyle",
+        "line_range": "L63-L91",
+        "reason": "Framework/route/CLI hook (export, ui_handler)"
+      },
+      {
+        "module": "src/components/ui/command.tsx",
+        "symbol": "CommandDialog",
+        "line_range": "L25-L36",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": "src/components/ui/command.tsx",
+        "symbol": "CommandShortcut",
+        "line_range": "L122-L130",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": "src/components/ui/context-menu.tsx",
+        "symbol": "ContextMenuShortcut",
+        "line_range": "L159-L167",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": "src/components/ui/dialog.tsx",
+        "symbol": "DialogHeader",
+        "line_range": "L55-L57",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": "src/components/ui/dialog.tsx",
+        "symbol": "DialogFooter",
+        "line_range": "L60-L63",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": "src/components/ui/drawer.tsx",
+        "symbol": "Drawer",
+        "line_range": "L5-L10",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": "src/components/ui/drawer.tsx",
+        "symbol": "DrawerHeader",
+        "line_range": "L52-L54",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": "src/components/ui/drawer.tsx",
+        "symbol": "DrawerFooter",
+        "line_range": "L57-L59",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": "src/components/ui/dropdown-menu.tsx",
+        "symbol": "DropdownMenuShortcut",
+        "line_range": "L163-L168",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": "src/components/ui/form.tsx",
+        "symbol": "useFormField",
+        "line_range": "L39-L65",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": "src/components/ui/menubar.tsx",
+        "symbol": "MenubarMenu",
+        "line_range": "L6-L7",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": "src/components/ui/menubar.tsx",
+        "symbol": "MenubarGroup",
+        "line_range": "L10-L11",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": "src/components/ui/menubar.tsx",
+        "symbol": "MenubarPortal",
+        "line_range": "L14-L15",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": "src/components/ui/menubar.tsx",
+        "symbol": "MenubarRadioGroup",
+        "line_range": "L18-L19",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": "src/components/ui/menubar.tsx",
+        "symbol": "MenubarSub",
+        "line_range": "L22-L23",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": "src/components/ui/menubar.tsx",
+        "symbol": "MenubarShortcut",
+        "line_range": "L200-L208",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": "src/components/ui/pagination.tsx",
+        "symbol": "Pagination",
+        "line_range": "L6-L11",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": "src/components/ui/pagination.tsx",
+        "symbol": "PaginationLink",
+        "line_range": "L33-L36",
+        "reason": "Framework/route/CLI hook (export, ui_handler)"
+      },
+      {
+        "module": "src/components/ui/pagination.tsx",
+        "symbol": "PaginationPrevious",
+        "line_range": "L48-L56",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": "src/components/ui/pagination.tsx",
+        "symbol": "PaginationNext",
+        "line_range": "L64-L69",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": "src/components/ui/pagination.tsx",
+        "symbol": "PaginationEllipsis",
+        "line_range": "L77-L81",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": "src/components/ui/resizable.tsx",
+        "symbol": "ResizablePanelGroup",
+        "line_range": "L5-L8",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": "src/components/ui/resizable.tsx",
+        "symbol": "ResizableHandle",
+        "line_range": "L14-L26",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": "src/components/ui/sheet.tsx",
+        "symbol": "SheetHeader",
+        "line_range": "L73-L75",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": "src/components/ui/sheet.tsx",
+        "symbol": "SheetFooter",
+        "line_range": "L78-L81",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": "src/components/ui/sidebar.tsx",
+        "symbol": "useSidebar",
+        "line_range": "L39-L47",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": "src/components/ui/sidebar.tsx",
+        "symbol": "handleKeyDown",
+        "line_range": "L98-L103",
+        "reason": "Framework/route/CLI hook (ui_handler)"
+      },
+      {
+        "module": "src/components/ui/skeleton.tsx",
+        "symbol": "Skeleton",
+        "line_range": "L2-L3",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": "src/components/ui/sonner.tsx",
+        "symbol": "Toaster",
+        "line_range": "L4-L21",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": "src/hooks/use-mobile.tsx",
+        "symbol": "useIsMobile",
+        "line_range": "L4-L19",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": "src/hooks/use-mobile.tsx",
+        "symbol": "onChange",
+        "line_range": "L10-L12",
+        "reason": "Framework/route/CLI hook (ui_handler)"
+      },
+      {
+        "module": "src/lib/error-capture.ts",
+        "symbol": "describeError",
+        "line_range": "L17-L32",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": "src/lib/error-capture.ts",
+        "symbol": "consumeLastCapturedError",
+        "line_range": "L71-L81",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": "src/lib/error-page.ts",
+        "symbol": "renderErrorPage",
+        "line_range": "L1-L30",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": "src/lib/interest.ts",
+        "symbol": "toSignupRow",
+        "line_range": "L30-L42",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": "src/lib/interest.ts",
+        "symbol": "buildWaitlistMailtoUrl",
+        "line_range": "L57-L63",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": "src/lib/utils.ts",
+        "symbol": "cn",
+        "line_range": "L3-L6",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": "src/router.tsx",
+        "symbol": "getRouter",
+        "line_range": "L4-L16",
+        "reason": "Framework/route/CLI hook (export)"
+      },
+      {
+        "module": "src/routes/contact.tsx",
+        "symbol": "copyToClipboard",
+        "line_range": "L54-L59",
+        "reason": "Framework/route/CLI hook (ui_handler)"
+      },
+      {
+        "module": "src/routes/work.tsx",
+        "symbol": "PortfolioCard",
+        "line_range": "L47-L48",
+        "reason": "Framework/route/CLI hook (ui_handler)"
+      }
+    ],
+    "healthy_unchanged": []
+  }
+}
